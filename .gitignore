@@ -1,0 +1,8 @@
+# Exclude duplicate draft file
+Untitled-1.html
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

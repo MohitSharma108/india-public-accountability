@@ -1,0 +1,4868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>India Public Accountability | Political Records Database</title>
+
+<meta name="description"
+content="Public accountability database for publicly available political, asset, liability, election and legal records in India.">
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+:root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #687386;
+    --border: #e3e7ee;
+    --primary: #1d4ed8;
+    --primary-dark: #163da8;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #15803d;
+    --sidebar: #101827;
+    --sidebar-text: #cbd5e1;
+    --shadow: 0 10px 30px rgba(15,23,42,.08);
+}
+
+.dark {
+    --bg: #0b1120;
+    --card: #111827;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #263244;
+    --sidebar: #070d18;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 270px;
+    background: var(--sidebar);
+    color: white;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    padding: 22px 16px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.main {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+    min-height: 100vh;
+}
+
+.content {
+    padding: 28px;
+    max-width: 1800px;
+    margin: auto;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px 28px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.logo h2 {
+    font-size: 16px;
+}
+
+.logo small {
+    color: #94a3b8;
+    display: block;
+    margin-top: 3px;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 12px 8px;
+}
+
+.nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin: 3px 0;
+    border-radius: 9px;
+    color: var(--sidebar-text);
+    border: none;
+    background: transparent;
+    text-align: left;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #1e293b;
+    color: white;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+    height: 72px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.topbar-title {
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    background:
+        radial-gradient(circle at top right,
+        rgba(59,130,246,.35),
+        transparent 35%),
+        linear-gradient(135deg,#111827,#172554);
+
+    color: white;
+    padding: 42px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(28px,4vw,45px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 850px;
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.btn-light {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+/* =========================================================
+   STAT CARDS
+========================================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(4,minmax(0,1fr));
+
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 21px;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark .stat-icon {
+    background: #172554;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+
+.stat-label {
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.panel-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+}
+
+.panel-body {
+    padding: 22px;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    position: relative;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--primary);
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: rgba(148,163,184,.04);
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#dbeafe,#e0e7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e40af;
+    font-weight: 800;
+}
+
+.person-name {
+    font-weight: 700;
+}
+
+.person-meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-blue {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.badge-green {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.badge-yellow {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.badge-red {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.badge-gray {
+    color: #475569;
+    background: #e2e8f0;
+}
+
+/* =========================================================
+   PROFILE MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(1050px,100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.3);
+}
+
+.modal-head {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.close {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+}
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-head {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.big-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.profile-head h2 {
+    font-size: 28px;
+}
+
+.profile-head p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.detail {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.detail-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-value {
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.chart {
+    min-height: 300px;
+    padding: 20px;
+}
+
+.bar {
+    margin: 16px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.bar-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.dark .bar-track {
+    background: #263244;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#2563eb,#7c3aed);
+    border-radius: 20px;
+}
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.notice {
+    padding: 16px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    color: #7c2d12;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.dark .notice {
+    background: #431407;
+    color: #fed7aa;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #111827;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    display: none;
+    z-index: 3000;
+}
+
+.toast.show {
+    display: block;
+}
+
+/* =========================================================
+   ADVANCED PRO FEATURES CSS
+========================================================= */
+
+.nav-link {
+    justify-content: flex-start;
+}
+
+.nav-badge {
+    margin-left: auto;
+    background: rgba(59,130,246,.22);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.nav-badge.empty {
+    display: none;
+}
+
+.cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.cmd-trigger:hover {
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.kbd {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+}
+
+.btn-sm {
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 7px;
+}
+
+.btn-icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    transition: .15s;
+}
+
+.btn-icon:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-icon.active-star {
+    color: #f59e0b;
+    border-color: #f59e0b;
+    background: rgba(245,158,11,.1);
+}
+
+.btn-icon.active-cmp {
+    color: #2563eb;
+    border-color: #2563eb;
+    background: rgba(37,99,235,.12);
+}
+
+.btn-icon.danger:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-grid-pro {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.filter-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.toggle-chip.active {
+    background: rgba(29,78,216,.12);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: color .15s;
+}
+
+th.sortable:hover {
+    color: var(--primary);
+}
+
+.sort-ind {
+    margin-left: 4px;
+    font-size: 10px;
+    opacity: .6;
+}
+
+th.sorted .sort-ind {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.page-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.page-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.badge-purple {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.badge-orange {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.dark .badge-blue { background: rgba(37,99,235,.22); color: #93c5fd; }
+.dark .badge-green { background: rgba(21,128,61,.25); color: #86efac; }
+.dark .badge-yellow { background: rgba(217,119,6,.24); color: #fcd34d; }
+.dark .badge-red { background: rgba(220,38,38,.25); color: #fca5a5; }
+.dark .badge-gray { background: rgba(148,163,184,.2); color: #cbd5e1; }
+.dark .badge-purple { background: rgba(109,40,217,.25); color: #c4b5fd; }
+.dark .badge-orange { background: rgba(194,65,12,.25); color: #fdba74; }
+
+.sub-stat {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.svg-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.donut-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 10px;
+}
+
+.legend-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.compare-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.compare-slot {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: var(--bg);
+}
+
+.compare-slot label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.compare-slot select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.compare-win {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.compare-warn {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.watch-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.watch-note {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+.sub-record-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: var(--bg);
+}
+
+.sub-record-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.live-calc-strip {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(29,78,216,.08);
+    border: 1px solid rgba(29,78,216,.25);
+    margin: 16px 0;
+}
+
+.cmd-modal-box {
+    width: min(640px, 100%);
+    max-height: 75vh;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 80px rgba(0,0,0,.38);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cmd-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cmd-input-wrap input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.cmd-results {
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.cmd-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px 4px;
+}
+
+.cmd-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    border-radius: 9px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.cmd-item:hover,
+.cmd-item.selected {
+    background: rgba(29,78,216,.12);
+    color: var(--primary);
+}
+
+.cmd-item small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dropzone {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: var(--primary);
+    background: rgba(29,78,216,.06);
+}
+
+.audit-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.audit-item:last-child {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 42px 20px;
+    color: var(--muted);
+}
+
+.svg-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.3);
+    z-index: 4000;
+    display: none;
+    max-width: 260px;
+}
+
+@media(max-width:1200px) {
+    .search-grid-pro {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width:900px) {
+    .donut-layout,
+    .compare-toolbar,
+    .form-grid,
+    .form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .search-grid-pro {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .search-grid-pro {
+        grid-template-columns: 1fr;
+    }
+    .cmd-trigger span.cmd-label {
+        display: none;
+    }
+}
+
+@media print {
+    .sidebar, .topbar, .hero-actions, .pagination-bar, .no-print {
+        display: none !important;
+    }
+    .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+    .modal.show {
+        position: static;
+        background: none;
+        padding: 0;
+    }
+    .modal-box {
+        max-height: none;
+        box-shadow: none;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:800px) {
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .sidebar .logo h2,
+    .sidebar .logo small,
+    .nav-link span:not(.nav-icon),
+    .nav-title {
+        display: none;
+    }
+
+    .logo {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .nav-link {
+        justify-content: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .content {
+        padding: 17px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:600px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px 20px;
+    }
+
+    .profile-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🇮🇳
+        </div>
+
+        <div>
+            <h2>Public Accountability</h2>
+            <small>India Records · Pro</small>
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        Dashboard
+    </div>
+
+    <button
+        class="nav-link active"
+        onclick="showSection('dashboard',this)"
+    >
+        <span class="nav-icon">▦</span>
+        <span>Overview</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('analytics',this)"
+    >
+        <span class="nav-icon">◔</span>
+        <span>Analytics Lab</span>
+    </button>
+
+
+    <div class="nav-title">
+        Database
+    </div>
+
+    <button
+        class="nav-link"
+        onclick="showSection('leaders',this)"
+    >
+        <span class="nav-icon">👤</span>
+        <span>Leaders</span>
+        <span class="nav-badge" id="navLeadersBadge">0</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('compare',this)"
+    >
+        <span class="nav-icon">⇄</span>
+        <span>Compare</span>
+        <span class="nav-badge empty" id="navCompareBadge">0</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('watchlist',this)"
+    >
+        <span class="nav-icon">★</span>
+        <span>Watchlist</span>
+        <span class="nav-badge empty" id="navWatchBadge">0</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('assets',this)"
+    >
+        <span class="nav-icon">₹</span>
+        <span>Assets & Liabilities</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('cases',this)"
+    >
+        <span class="nav-icon">⚖</span>
+        <span>Legal Records</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('elections',this)"
+    >
+        <span class="nav-icon">▤</span>
+        <span>Election Records</span>
+    </button>
+
+
+    <div class="nav-title">
+        Governance & Data
+    </div>
+
+    <button
+        class="nav-link"
+        onclick="showSection('data-audit',this)"
+    >
+        <span class="nav-icon">⛁</span>
+        <span>Data & Audit Log</span>
+        <span class="nav-badge empty" id="navAuditBadge">0</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('sources',this)"
+    >
+        <span class="nav-icon">🔗</span>
+        <span>Sources</span>
+    </button>
+
+    <button
+        class="nav-link"
+        onclick="showSection('methodology',this)"
+    >
+        <span class="nav-icon">ⓘ</span>
+        <span>Methodology</span>
+    </button>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="topbar-title">
+            India Public Accountability
+        </div>
+
+        <div class="topbar-right">
+
+            <button
+                class="cmd-trigger"
+                onclick="openCmdPalette()"
+                title="Open Quick Search & Command Palette (Ctrl+K)"
+            >
+                <span>⌕</span>
+                <span class="cmd-label">Quick search & commands...</span>
+                <span class="kbd">Ctrl K</span>
+            </button>
+
+            <button
+                class="btn btn-primary btn-sm"
+                onclick="openEditorModal()"
+                title="Add new leader record"
+            >
+                + Add Record
+            </button>
+
+            <button
+                class="icon-btn"
+                onclick="toggleTheme()"
+                title="Toggle dark mode"
+            >
+                ◐
+            </button>
+
+            <button
+                class="icon-btn"
+                onclick="exportCSV()"
+                title="Export CSV"
+            >
+                ↓
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div class="content">
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section id="dashboard" class="section">
+
+    <div class="hero">
+
+        <h1>Public Records. Transparent Information.</h1>
+
+        <p>
+            A structured civic-information platform for exploring
+            publicly available political records, declared assets,
+            liabilities, election affidavits, legal disclosures,
+            comparative analytics, and verifiable audit trails.
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                class="btn btn-primary"
+                onclick="showSectionById('leaders')"
+            >
+                Explore Leaders
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                onclick="showSectionById('analytics')"
+            >
+                Open Analytics Lab
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                onclick="showSectionById('compare')"
+            >
+                Compare Leaders
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                onclick="openEditorModal()"
+            >
+                + Add Record
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="notice">
+
+        <strong>Data interpretation:</strong>
+
+        This database is intended for public-information and
+        educational use. A complaint, allegation, FIR,
+        investigation or charge does not by itself establish guilt.
+        Legal status and final court outcomes should be displayed
+        separately and linked to their underlying sources.
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Leaders</span>
+                <div class="stat-icon">👤</div>
+            </div>
+
+            <div class="stat-value" id="statLeaders">
+                0
+            </div>
+
+            <div class="stat-label" id="statLeadersSub">
+                Records in database
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Legal Records</span>
+                <div class="stat-icon">⚖</div>
+            </div>
+
+            <div class="stat-value" id="statCases">
+                0
+            </div>
+
+            <div class="stat-label" id="statCasesSub">
+                Declared/public records
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Net Declared Wealth</span>
+                <div class="stat-icon">₹</div>
+            </div>
+
+            <div class="stat-value" id="statAssets">
+                ₹0
+            </div>
+
+            <div class="stat-label" id="statAssetsSub">
+                Gross assets minus liabilities
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+                <span>Sources & Watchlist</span>
+                <div class="stat-icon">🔗</div>
+            </div>
+
+            <div class="stat-value" id="statSources">
+                0
+            </div>
+
+            <div class="stat-label" id="statSourcesSub">
+                Linked records
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="chart-grid">
+
+        <div class="panel chart">
+
+            <div class="panel-header">
+                <h2>Records by Party</h2>
+            </div>
+
+            <div id="partyChart"></div>
+
+        </div>
+
+
+        <div class="panel chart">
+
+            <div class="panel-header">
+                <h2>Records by State</h2>
+            </div>
+
+            <div id="stateChart"></div>
+
+        </div>
+
+    </div>
+
+
+    <div class="chart-grid">
+
+        <div class="panel chart">
+
+            <div class="panel-header">
+                <h2>Aggregate Asset Composition</h2>
+            </div>
+
+            <div id="overviewAssetDonut"></div>
+
+        </div>
+
+
+        <div class="panel chart">
+
+            <div class="panel-header">
+                <h2>Legal Stage Distribution</h2>
+            </div>
+
+            <div id="overviewLegalChart"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ANALYTICS LAB
+===================================================== -->
+
+<section id="analytics" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Interactive Analytics Lab</h2>
+                <p style="color:var(--muted);margin-top:4px">
+                    Wealth-to-liability ratios, asset allocation, legal stages, and constituency turnout insights.
+                </p>
+            </div>
+            <div class="header-actions">
+                <select id="analyticsPartyFilter" onchange="renderAnalytics()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+                    <option value="all">All Parties</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="stats" id="analyticsKpis" style="margin-bottom:20px"></div>
+
+            <div class="chart-grid">
+
+                <div class="panel chart" style="margin-bottom:0">
+                    <div class="panel-header" style="padding:0 0 14px;margin-bottom:16px">
+                        <h2>Assets vs. Liabilities by Leader</h2>
+                    </div>
+                    <div id="wealthComparisonSvg" class="svg-chart-wrap"></div>
+                </div>
+
+                <div class="panel chart" style="margin-bottom:0">
+                    <div class="panel-header" style="padding:0 0 14px;margin-bottom:16px">
+                        <h2>Portfolio Composition</h2>
+                    </div>
+                    <div id="analyticsDonut"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Net Worth &amp; Debt-Ratio Leaderboard</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Leader</th>
+                        <th>Party</th>
+                        <th>Gross Assets</th>
+                        <th>Liabilities</th>
+                        <th>Net Worth</th>
+                        <th>Debt / Asset %</th>
+                        <th>Legal Records</th>
+                    </tr>
+                </thead>
+                <tbody id="analyticsLeaderboard"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LEADERS
+===================================================== -->
+
+<section id="leaders" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Political Leaders Database</h2>
+                <p style="color:var(--muted);margin-top:5px">
+                    Multi-attribute filtering, column sorting, pagination, comparison, and record management.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <button
+                    class="btn btn-light"
+                    onclick="exportCSV(true)"
+                >
+                    Export Filtered CSV
+                </button>
+                <button
+                    class="btn btn-primary"
+                    onclick="openEditorModal()"
+                >
+                    + Add Leader
+                </button>
+                <button
+                    class="btn btn-light"
+                    onclick="resetFilters()"
+                >
+                    Reset
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="panel-body">
+
+            <div class="search-grid-pro">
+
+                <div class="field">
+                    <input
+                        id="search"
+                        type="text"
+                        placeholder="Search name, party, state, constituency..."
+                        oninput="onFilterChange()"
+                    >
+                </div>
+
+                <div class="field">
+                    <select id="party" onchange="onFilterChange()">
+                        <option value="all">All Parties</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <select id="state" onchange="onFilterChange()">
+                        <option value="all">All States</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <select id="type" onchange="onFilterChange()">
+                        <option value="all">All Positions</option>
+                        <option value="Prime Minister">Prime Minister</option>
+                        <option value="Chief Minister">Chief Minister</option>
+                        <option value="Cabinet Minister">Cabinet Minister</option>
+                        <option value="MP">MP</option>
+                        <option value="MLA">MLA</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <select id="legalFilter" onchange="onFilterChange()">
+                        <option value="all">All Legal Statuses</option>
+                        <option value="none">No Declared Cases</option>
+                        <option value="has-cases">Has Declared Cases</option>
+                        <option value="Complaint">Complaint</option>
+                        <option value="FIR">FIR</option>
+                        <option value="Investigation">Investigation</option>
+                        <option value="Chargesheet">Chargesheet</option>
+                        <option value="Trial">Trial</option>
+                        <option value="Acquitted">Acquitted</option>
+                        <option value="Convicted">Convicted</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <select id="assetRange" onchange="onFilterChange()">
+                        <option value="all">All Asset Tiers</option>
+                        <option value="u50l">Under ₹50 Lakh</option>
+                        <option value="50l-2cr">₹50L – ₹2 Crore</option>
+                        <option value="2cr-10cr">₹2Cr – ₹10 Crore</option>
+                        <option value="o10cr">Above ₹10 Crore</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filter-meta">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <button id="watchlistOnlyChip" class="toggle-chip" onclick="toggleWatchlistOnly()">
+                        ★ Watchlist Only
+                    </button>
+                    <span id="leaderResultCount">Showing 0 records</span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:8px">
+                    <label for="pageSizeSelect">Rows:</label>
+                    <select id="pageSizeSelect" onchange="onPageSizeChange()" style="padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="25">25</option>
+                        <option value="9999">All</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th class="sortable" data-sort="name" onclick="setSort('name')">Leader <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="party" onclick="setSort('party')">Party <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="state" onclick="setSort('state')">State <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="position" onclick="setSort('position')">Position <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="assets" onclick="setSort('assets')">Assets <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="liabilities" onclick="setSort('liabilities')">Liabilities <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="netWorth" onclick="setSort('netWorth')">Net Worth <span class="sort-ind">⇅</span></th>
+                        <th class="sortable" data-sort="cases" onclick="setSort('cases')">Cases <span class="sort-ind">⇅</span></th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="leaderTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination-bar">
+            <span id="paginationInfo">Page 1 of 1</span>
+            <div class="page-controls" id="paginationControls"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COMPARE LEADERS
+===================================================== -->
+
+<section id="compare" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Side-by-Side Leader Comparison</h2>
+                <p style="color:var(--muted);margin-top:4px">
+                    Compare up to 3 leaders across assets, liabilities, legal status, and election history.
+                </p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-light" onclick="window.print()">Print Report</button>
+                <button class="btn btn-light" onclick="clearCompare()">Clear All</button>
+            </div>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="compare-toolbar">
+                <div class="compare-slot">
+                    <label for="cmpSlot0">Leader Slot 1</label>
+                    <select id="cmpSlot0" onchange="setCompareSlot(0, this.value)"></select>
+                </div>
+                <div class="compare-slot">
+                    <label for="cmpSlot1">Leader Slot 2</label>
+                    <select id="cmpSlot1" onchange="setCompareSlot(1, this.value)"></select>
+                </div>
+                <div class="compare-slot">
+                    <label for="cmpSlot2">Leader Slot 3</label>
+                    <select id="cmpSlot2" onchange="setCompareSlot(2, this.value)"></select>
+                </div>
+            </div>
+
+            <div id="compareChartWrap" style="margin-bottom:22px"></div>
+            <div class="table-wrap" id="compareMatrixWrap"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WATCHLIST
+===================================================== -->
+
+<section id="watchlist" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Saved Watchlist &amp; Research Notes</h2>
+                <p style="color:var(--muted);margin-top:4px">
+                    Pinned records with persistent local research annotations.
+                </p>
+            </div>
+            <button class="btn btn-light" onclick="compareWatchlist()">Compare Top 3</button>
+        </div>
+
+        <div class="panel-body">
+            <div id="watchlistContainer"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ASSETS
+===================================================== -->
+
+<section id="assets" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Assets &amp; Liabilities</h2>
+                <p style="color:var(--muted)">
+                    Values must be linked to a declaration year and source.
+                </p>
+            </div>
+
+            <button
+                class="btn btn-primary"
+                onclick="exportCSV()"
+            >
+                Export CSV
+            </button>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Leader</th>
+                        <th>Movable</th>
+                        <th>Immovable</th>
+                        <th>Bank</th>
+                        <th>Investments</th>
+                        <th>Vehicles</th>
+                        <th>Jewellery</th>
+                        <th>Total Assets</th>
+                        <th>Liabilities</th>
+                        <th>Net Worth</th>
+                        <th>Year</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="assetTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CASES
+===================================================== -->
+
+<section id="cases" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Legal / Case Records</h2>
+                <p style="color:var(--muted)">
+                    Status must reflect the underlying record.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <input id="caseSearch" type="text" placeholder="Filter case, court, section..." oninput="renderCases()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+                <select id="caseStatusFilter" onchange="renderCases()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+                    <option value="all">All Stages</option>
+                    <option value="Complaint">Complaint</option>
+                    <option value="FIR">FIR</option>
+                    <option value="Investigation">Investigation</option>
+                    <option value="Chargesheet">Chargesheet</option>
+                    <option value="Trial">Trial</option>
+                    <option value="Acquitted">Acquitted</option>
+                    <option value="Convicted">Convicted</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Leader</th>
+                        <th>Year</th>
+                        <th>Case</th>
+                        <th>Court</th>
+                        <th>Sections</th>
+                        <th>Status</th>
+                        <th>Outcome</th>
+                        <th>Source</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="caseTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ELECTIONS
+===================================================== -->
+
+<section id="elections" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Election Records</h2>
+                <p style="color:var(--muted)">
+                    Election and affidavit information.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <select id="electionYearFilter" onchange="renderElections()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+                    <option value="all">All Years</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Leader</th>
+                        <th>Year</th>
+                        <th>Constituency</th>
+                        <th>Votes</th>
+                        <th>Result</th>
+                        <th>Affidavit</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="electionTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DATA MANAGEMENT & AUDIT LOG
+===================================================== -->
+
+<section id="data-audit" class="section" style="display:none">
+
+    <div class="chart-grid">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Import &amp; Export Dataset</h2>
+            </div>
+            <div class="panel-body">
+
+                <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:16px">
+                    Import structured JSON backups or CSV spreadsheets directly in your browser. All changes persist in local storage and are tracked in the audit log.
+                </p>
+
+                <div class="dropzone" id="importDropzone" onclick="document.getElementById('importFileInput').click()">
+                    <div style="font-size:28px;margin-bottom:8px">⇪</div>
+                    <strong>Drop JSON or CSV file here, or click to browse</strong>
+                    <div style="color:var(--muted);font-size:12px;margin-top:6px">
+                        Supports full JSON backup arrays or leader CSV exports
+                    </div>
+                    <input id="importFileInput" type="file" accept=".json,.csv" style="display:none" onchange="handleFileImport(event)">
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">
+                        <input type="radio" name="importMode" value="merge" checked> Merge with existing
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px">
+                        <input type="radio" name="importMode" value="replace"> Replace dataset
+                    </label>
+                </div>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+                    <button class="btn btn-primary" onclick="exportJSON()">Export Full JSON</button>
+                    <button class="btn btn-light" onclick="exportCSV()">Export Full CSV</button>
+                    <button class="btn btn-danger" onclick="resetDemoDatabase()">Reset Demo Dataset</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Correction &amp; Audit History</h2>
+                <button class="btn btn-light btn-sm" onclick="clearAuditLog()">Clear Log</button>
+            </div>
+            <div class="panel-body" style="padding:0;max-height:420px;overflow-y:auto" id="auditLogList"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SOURCES
+===================================================== -->
+
+<section id="sources" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Source Registry</h2>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="notice">
+
+                The production version should store the original
+                source URL, publication/declaration date, document
+                identifier and retrieval date for every important
+                data point.
+
+            </div>
+
+
+            <div id="sourceList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     METHODOLOGY
+===================================================== -->
+
+<section id="methodology" class="section" style="display:none">
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>Methodology &amp; Data Standards</h2>
+        </div>
+
+        <div class="panel-body">
+
+            <h3>1. Public records only</h3>
+
+            <p style="margin:10px 0 25px;color:var(--muted);line-height:1.7">
+                Store information from official government records,
+                election affidavits, court records and clearly
+                identified reliable public sources.
+            </p>
+
+
+            <h3>2. Preserve original wording</h3>
+
+            <p style="margin:10px 0 25px;color:var(--muted);line-height:1.7">
+                Do not convert an allegation into a statement of guilt.
+                Preserve the source's status and provide the source
+                document.
+            </p>
+
+
+            <h3>3. Separate legal stages</h3>
+
+            <p style="margin:10px 0 25px;color:var(--muted);line-height:1.7">
+                Complaint, FIR, investigation, chargesheet, trial,
+                acquittal and conviction should be separate statuses.
+            </p>
+
+
+            <h3>4. Asset declaration year</h3>
+
+            <p style="margin:10px 0 25px;color:var(--muted);line-height:1.7">
+                Every asset figure should include the declaration year
+                and source document.
+            </p>
+
+
+            <h3>5. Corrections</h3>
+
+            <p style="margin:10px 0;color:var(--muted);line-height:1.7">
+                Every record should contain a last-updated date and
+                correction history in the production database.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        India Public Accountability Database
+    </p>
+
+    <p style="margin-top:8px">
+        Educational and public-information project.
+        Verify important information against original records.
+    </p>
+
+</footer>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     PROFILE MODAL
+===================================================== -->
+
+<div id="profileModal" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <strong>Leader Profile</strong>
+
+            <button
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="modal-body"
+            id="profileContent"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RECORD EDITOR MODAL (ADD / EDIT)
+===================================================== -->
+
+<div id="editorModal" class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+            <strong id="editorModalTitle">Add Leader Record</strong>
+            <button class="close" onclick="closeEditorModal()">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <form id="leaderForm" onsubmit="saveLeaderForm(event)">
+                <input type="hidden" id="editLeaderId">
+
+                <h3 style="margin-bottom:12px">Basic Information</h3>
+                <div class="form-grid" style="margin-bottom:18px">
+                    <div class="form-group">
+                        <label for="fName">Full Name *</label>
+                        <input id="fName" type="text" required placeholder="e.g. Demo Leader Four">
+                    </div>
+                    <div class="form-group">
+                        <label for="fParty">Party *</label>
+                        <input id="fParty" type="text" required placeholder="e.g. BJP, INC, AAP, TMC">
+                    </div>
+                    <div class="form-group">
+                        <label for="fState">State / UT *</label>
+                        <input id="fState" type="text" required placeholder="e.g. Karnataka">
+                    </div>
+                    <div class="form-group">
+                        <label for="fPosition">Position *</label>
+                        <select id="fPosition" required>
+                            <option value="Prime Minister">Prime Minister</option>
+                            <option value="Chief Minister">Chief Minister</option>
+                            <option value="Cabinet Minister">Cabinet Minister</option>
+                            <option value="MP" selected>MP</option>
+                            <option value="MLA">MLA</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fConstituency">Constituency *</label>
+                        <input id="fConstituency" type="text" required placeholder="e.g. Bengaluru South">
+                    </div>
+                    <div class="form-group">
+                        <label for="fYear">Declaration Year *</label>
+                        <input id="fYear" type="text" required value="2025-26">
+                    </div>
+                    <div class="form-group">
+                        <label for="fEducation">Education</label>
+                        <input id="fEducation" type="text" placeholder="Publicly declared education">
+                    </div>
+                    <div class="form-group">
+                        <label for="fProfession">Profession</label>
+                        <input id="fProfession" type="text" placeholder="Public service">
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom:12px">Declared Assets &amp; Liabilities (INR ₹)</h3>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="fMovable">Movable</label>
+                        <input id="fMovable" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fImmovable">Immovable</label>
+                        <input id="fImmovable" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fBank">Bank Deposits</label>
+                        <input id="fBank" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fInvestments">Investments</label>
+                        <input id="fInvestments" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fVehicles">Vehicles</label>
+                        <input id="fVehicles" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fJewellery">Jewellery</label>
+                        <input id="fJewellery" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fOther">Other Assets</label>
+                        <input id="fOther" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                    <div class="form-group">
+                        <label for="fLiabilities">Liabilities</label>
+                        <input id="fLiabilities" type="number" min="0" value="0" oninput="updateLiveAssetCalc()">
+                    </div>
+                </div>
+
+                <div class="live-calc-strip">
+                    <div><span style="color:var(--muted);font-size:12px">Gross Assets</span><div id="liveGross" style="font-weight:800;font-size:17px">₹0</div></div>
+                    <div><span style="color:var(--muted);font-size:12px">Liabilities</span><div id="liveLiab" style="font-weight:800;font-size:17px">₹0</div></div>
+                    <div><span style="color:var(--muted);font-size:12px">Estimated Net Worth</span><div id="liveNet" style="font-weight:800;font-size:17px;color:var(--primary)">₹0</div></div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+                    <h3>Legal Records</h3>
+                    <button type="button" class="btn btn-light btn-sm" onclick="addCaseFormRow()">+ Add Legal Record</button>
+                </div>
+                <div id="editorCasesWrap"></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+                    <h3>Election Records</h3>
+                    <button type="button" class="btn btn-light btn-sm" onclick="addElectionFormRow()">+ Add Election</button>
+                </div>
+                <div id="editorElectionsWrap"></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px">
+                    <h3>Source Links</h3>
+                    <button type="button" class="btn btn-light btn-sm" onclick="addSourceFormRow()">+ Add Source</button>
+                </div>
+                <div id="editorSourcesWrap"></div>
+
+                <div class="form-group" style="margin-top:16px">
+                    <label for="fChangeNote">Correction / Audit Note</label>
+                    <input id="fChangeNote" type="text" placeholder="e.g. Updated 2025-26 affidavit asset declaration">
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px">
+                    <button type="button" class="btn btn-light" onclick="closeEditorModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Record</button>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     COMMAND PALETTE MODAL (Ctrl+K)
+===================================================== -->
+
+<div id="cmdModal" class="modal">
+    <div class="cmd-modal-box">
+        <div class="cmd-input-wrap">
+            <span>⌕</span>
+            <input id="cmdInput" type="text" placeholder="Search leaders, jump to views, or run actions..." oninput="renderCmdResults()" onkeydown="handleCmdKey(event)">
+            <span class="kbd">ESC</span>
+        </div>
+        <div class="cmd-results" id="cmdResults"></div>
+    </div>
+</div>
+
+
+<div id="svgTooltip" class="svg-tooltip"></div>
+
+<div id="toast" class="toast">
+    Export completed
+</div>
+
+
+<script>
+
+/* =========================================================
+   DEMO DATABASE & REACTIVE PERSISTENT STORE
+=========================================================
+
+   IMPORTANT:
+   Replace demo values with values extracted from
+   original public documents before publication.
+========================================================= */
+
+const STORAGE_KEY = "ipa_pro_db_v1";
+
+const DEFAULT_LEADERS = [
+    {
+        id: 1,
+        name: "Demo Leader One",
+        party: "BJP",
+        state: "Maharashtra",
+        position: "Cabinet Minister",
+        constituency: "Demo Maharashtra North",
+        education: "M.A. Public Administration",
+        profession: "Public service",
+        declarationYear: "2025-26",
+        lastUpdated: "2026-02-14",
+        assets: {
+            movable: 1800000,
+            immovable: 9200000,
+            bank: 1300000,
+            investments: 800000,
+            vehicles: 900000,
+            jewellery: 500000,
+            other: 200000
+        },
+        liabilities: 1700000,
+        cases: [
+            {
+                year: 2024,
+                case: "Demo election-code inquiry",
+                court: "Special Magistrate Court, Mumbai",
+                sections: "As declared (Sec. 171H IPC)",
+                status: "Investigation",
+                outcome: "Pending",
+                source: "https://www.pmindia.gov.in/"
+            }
+        ],
+        elections: [
+            {
+                year: 2024,
+                constituency: "Demo Maharashtra North",
+                votes: 452000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            },
+            {
+                year: 2019,
+                constituency: "Demo Maharashtra North",
+                votes: 398500,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "Official Ministerial Declaration (2025-26)",
+                type: "Government",
+                url: "https://www.pmindia.gov.in/"
+            },
+            {
+                title: "Election Commission Affidavit",
+                type: "Election",
+                url: "https://eci.gov.in/"
+            }
+        ]
+    },
+    {
+        id: 2,
+        name: "Demo Leader Two",
+        party: "INC",
+        state: "Delhi",
+        position: "MP",
+        constituency: "Demo New Delhi",
+        education: "LL.B., University of Delhi",
+        profession: "Advocate & Public service",
+        declarationYear: "2025",
+        lastUpdated: "2026-01-22",
+        assets: {
+            movable: 4200000,
+            immovable: 18500000,
+            bank: 2200000,
+            investments: 3600000,
+            vehicles: 1100000,
+            jewellery: 750000,
+            other: 300000
+        },
+        liabilities: 2800000,
+        cases: [
+            {
+                year: 2023,
+                case: "Demo public-assembly proceeding",
+                court: "Rouse Avenue Court, Delhi",
+                sections: "As declared",
+                status: "Trial",
+                outcome: "Pending",
+                source: "https://eci.gov.in/"
+            }
+        ],
+        elections: [
+            {
+                year: 2024,
+                constituency: "Demo New Delhi",
+                votes: 310000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "Form 26 Affidavit Record",
+                type: "Election",
+                url: "https://eci.gov.in/"
+            }
+        ]
+    },
+    {
+        id: 3,
+        name: "Demo Leader Three",
+        party: "AAP",
+        state: "Punjab",
+        position: "MLA",
+        constituency: "Demo Ludhiana Central",
+        education: "B.Tech, Computer Engineering",
+        profession: "Social & Public service",
+        declarationYear: "2024",
+        lastUpdated: "2025-11-08",
+        assets: {
+            movable: 900000,
+            immovable: 2400000,
+            bank: 600000,
+            investments: 300000,
+            vehicles: 450000,
+            jewellery: 150000,
+            other: 100000
+        },
+        liabilities: 900000,
+        cases: [],
+        elections: [
+            {
+                year: 2022,
+                constituency: "Demo Ludhiana Central",
+                votes: 85000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "State Assembly Election Affidavit",
+                type: "Election",
+                url: "https://eci.gov.in/"
+            }
+        ]
+    },
+    {
+        id: 4,
+        name: "Demo Leader Four",
+        party: "DMK",
+        state: "Tamil Nadu",
+        position: "MP",
+        constituency: "Demo Chennai South",
+        education: "M.Sc. Economics",
+        profession: "Public service & Business",
+        declarationYear: "2025-26",
+        lastUpdated: "2026-03-01",
+        assets: {
+            movable: 12500000,
+            immovable: 78000000,
+            bank: 9400000,
+            investments: 16200000,
+            vehicles: 3800000,
+            jewellery: 2400000,
+            other: 1100000
+        },
+        liabilities: 14500000,
+        cases: [
+            {
+                year: 2021,
+                case: "Demo regulatory compliance matter",
+                court: "High Court of Madras",
+                sections: "As declared",
+                status: "Acquitted",
+                outcome: "Discharged / Acquitted",
+                source: "https://ecourts.gov.in/"
+            }
+        ],
+        elections: [
+            {
+                year: 2024,
+                constituency: "Demo Chennai South",
+                votes: 518000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            },
+            {
+                year: 2019,
+                constituency: "Demo Chennai South",
+                votes: 482000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "Lok Sabha Member Asset Declaration",
+                type: "Parliament",
+                url: "https://sansad.in/"
+            },
+            {
+                title: "eCourts Case Disposition Record",
+                type: "Court",
+                url: "https://ecourts.gov.in/"
+            }
+        ]
+    },
+    {
+        id: 5,
+        name: "Demo Leader Five",
+        party: "TMC",
+        state: "West Bengal",
+        position: "Chief Minister",
+        constituency: "Demo Kolkata South",
+        education: "M.A. Political Science",
+        profession: "Public service",
+        declarationYear: "2025",
+        lastUpdated: "2026-02-05",
+        assets: {
+            movable: 650000,
+            immovable: 1900000,
+            bank: 820000,
+            investments: 250000,
+            vehicles: 0,
+            jewellery: 180000,
+            other: 120000
+        },
+        liabilities: 0,
+        cases: [],
+        elections: [
+            {
+                year: 2021,
+                constituency: "Demo Kolkata South",
+                votes: 112400,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "West Bengal Assembly Affidavit",
+                type: "Election",
+                url: "https://eci.gov.in/"
+            }
+        ]
+    },
+    {
+        id: 6,
+        name: "Demo Leader Six",
+        party: "SP",
+        state: "Uttar Pradesh",
+        position: "MP",
+        constituency: "Demo Lucknow East",
+        education: "B.Com, MBA",
+        profession: "Agriculture & Public service",
+        declarationYear: "2024",
+        lastUpdated: "2025-12-18",
+        assets: {
+            movable: 5400000,
+            immovable: 31000000,
+            bank: 3100000,
+            investments: 4800000,
+            vehicles: 2200000,
+            jewellery: 1400000,
+            other: 600000
+        },
+        liabilities: 6200000,
+        cases: [
+            {
+                year: 2022,
+                case: "Demo protest assembly FIR",
+                court: "District Court, Lucknow",
+                sections: "As declared",
+                status: "Chargesheet",
+                outcome: "Pending",
+                source: "https://ecourts.gov.in/"
+            },
+            {
+                year: 2020,
+                case: "Demo municipal notice dispute",
+                court: "CJM Court, Lucknow",
+                sections: "As declared",
+                status: "FIR",
+                outcome: "Pending",
+                source: "https://eci.gov.in/"
+            }
+        ],
+        elections: [
+            {
+                year: 2024,
+                constituency: "Demo Lucknow East",
+                votes: 394000,
+                result: "Elected",
+                affidavit: "https://eci.gov.in/"
+            }
+        ],
+        sources: [
+            {
+                title: "ECI Form 26 Disclosure",
+                type: "Election",
+                url: "https://eci.gov.in/"
+            }
+        ]
+    }
+];
+
+let state = {
+    leaders: [],
+    watchlist: [],
+    watchNotes: {},
+    compareIds: [],
+    auditLog: [],
+    sort: { key: "netWorth", dir: "desc" },
+    page: 1,
+    pageSize: 10,
+    watchlistOnly: false
+};
+
+let leaders = state.leaders;
+
+function cloneDefaults() {
+    return JSON.parse(JSON.stringify(DEFAULT_LEADERS));
+}
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.leaders) && parsed.leaders.length) {
+                state.leaders = parsed.leaders;
+                state.watchlist = Array.isArray(parsed.watchlist) ? parsed.watchlist : [];
+                state.watchNotes = parsed.watchNotes && typeof parsed.watchNotes === "object" ? parsed.watchNotes : {};
+                state.compareIds = Array.isArray(parsed.compareIds) ? parsed.compareIds.slice(0, 3) : [];
+                state.auditLog = Array.isArray(parsed.auditLog) ? parsed.auditLog : [];
+                leaders = state.leaders;
+                return;
+            }
+        }
+    } catch (err) {
+        console.warn("Could not load saved state:", err);
+    }
+    state.leaders = cloneDefaults();
+    state.watchlist = [1, 4];
+    state.watchNotes = {
+        1: "Demo note: Cross-check 2025-26 asset increment against prior 2019 affidavit.",
+        4: "Demo note: Case marked Acquitted per eCourts disposition link."
+    };
+    state.compareIds = [1, 2];
+    state.auditLog = [
+        {
+            timestamp: new Date().toISOString(),
+            action: "INIT",
+            target: "Demo Dataset",
+            detail: "Loaded 6 structured demonstration records."
+        }
+    ];
+    leaders = state.leaders;
+    saveState();
+}
+
+function saveState() {
+    leaders = state.leaders;
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            leaders: state.leaders,
+            watchlist: state.watchlist,
+            watchNotes: state.watchNotes,
+            compareIds: state.compareIds,
+            auditLog: state.auditLog
+        }));
+    } catch (err) {
+        console.warn("Storage save failed:", err);
+    }
+}
+
+function logAudit(action, target, detail) {
+    state.auditLog.unshift({
+        timestamp: new Date().toISOString(),
+        action,
+        target,
+        detail
+    });
+    if (state.auditLog.length > 200) {
+        state.auditLog.length = 200;
+    }
+    saveState();
+}
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+function safeUrl(url) {
+    try {
+        const u = new URL(String(url || "").trim());
+        if (u.protocol === "http:" || u.protocol === "https:") {
+            return u.href;
+        }
+    } catch (_) {}
+    return "#";
+}
+
+function money(value) {
+    return "₹" + Math.round(Number(value || 0)).toLocaleString("en-IN");
+}
+
+function compactMoney(value) {
+    const num = Number(value || 0);
+    const abs = Math.abs(num);
+    const sign = num < 0 ? "-" : "";
+    if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
+    if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)} L`;
+    if (abs >= 1e3) return `${sign}₹${(abs / 1e3).toFixed(1)} K`;
+    return `${sign}₹${Math.round(abs).toLocaleString("en-IN")}`;
+}
+
+function totalAssets(person) {
+    const a = person.assets || {};
+    return (
+        Number(a.movable || 0) +
+        Number(a.immovable || 0) +
+        Number(a.bank || 0) +
+        Number(a.investments || 0) +
+        Number(a.vehicles || 0) +
+        Number(a.jewellery || 0) +
+        Number(a.other || 0)
+    );
+}
+
+function netWorth(person) {
+    return totalAssets(person) - Number(person.liabilities || 0);
+}
+
+function debtRatio(person) {
+    const gross = totalAssets(person);
+    if (!gross) return 0;
+    return (Number(person.liabilities || 0) / gross) * 100;
+}
+
+function initials(name) {
+    return String(name || "?")
+        .trim()
+        .split(/\s+/)
+        .map(x => x[0] || "")
+        .slice(0, 2)
+        .join("")
+        .toUpperCase() || "?";
+}
+
+function statusBadge(status) {
+    let cls = "badge-gray";
+    if (status === "Complaint") cls = "badge-gray";
+    if (status === "FIR") cls = "badge-orange";
+    if (status === "Investigation") cls = "badge-yellow";
+    if (status === "Chargesheet") cls = "badge-purple";
+    if (status === "Trial") cls = "badge-blue";
+    if (status === "Convicted") cls = "badge-red";
+    if (status === "Acquitted") cls = "badge-green";
+    return `<span class="badge ${cls}">${escapeHtml(status || "Unknown")}</span>`;
+}
+
+function isWatchlisted(id) {
+    return state.watchlist.includes(id);
+}
+
+function isCompared(id) {
+    return state.compareIds.includes(id);
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showSection(id, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.style.display = section.id === id ? "block" : "none";
+    });
+
+    document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    if (id === "analytics") renderAnalytics();
+    if (id === "compare") renderCompare();
+    if (id === "watchlist") renderWatchlist();
+    if (id === "data-audit") renderAuditLog();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showSectionById(id) {
+    const button = [...document.querySelectorAll(".nav-link")].find(btn =>
+        btn.getAttribute("onclick") && btn.getAttribute("onclick").includes("'" + id + "'")
+    );
+    showSection(id, button);
+}
+
+/* =========================================================
+   FILTER OPTIONS
+========================================================= */
+
+function populateFilters() {
+    const parties = [...new Set(leaders.map(x => x.party).filter(Boolean))].sort();
+    const states = [...new Set(leaders.map(x => x.state).filter(Boolean))].sort();
+    const years = [...new Set(leaders.flatMap(x => (x.elections || []).map(e => String(e.year))).filter(Boolean))].sort().reverse();
+
+    const partySelect = document.getElementById("party");
+    const stateSelect = document.getElementById("state");
+    const analyticsParty = document.getElementById("analyticsPartyFilter");
+    const electionYear = document.getElementById("electionYearFilter");
+
+    const prevParty = partySelect.value;
+    const prevState = stateSelect.value;
+    const prevAParty = analyticsParty ? analyticsParty.value : "all";
+    const prevEYear = electionYear ? electionYear.value : "all";
+
+    partySelect.innerHTML = `<option value="all">All Parties</option>`;
+    stateSelect.innerHTML = `<option value="all">All States</option>`;
+    if (analyticsParty) analyticsParty.innerHTML = `<option value="all">All Parties</option>`;
+    if (electionYear) electionYear.innerHTML = `<option value="all">All Years</option>`;
+
+    parties.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        partySelect.appendChild(opt);
+
+        if (analyticsParty) {
+            const opt2 = opt.cloneNode(true);
+            analyticsParty.appendChild(opt2);
+        }
+    });
+
+    states.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        stateSelect.appendChild(opt);
+    });
+
+    years.forEach(y => {
+        if (electionYear) {
+            const opt = document.createElement("option");
+            opt.value = y;
+            opt.textContent = y;
+            electionYear.appendChild(opt);
+        }
+    });
+
+    if ([...partySelect.options].some(o => o.value === prevParty)) partySelect.value = prevParty;
+    if ([...stateSelect.options].some(o => o.value === prevState)) stateSelect.value = prevState;
+    if (analyticsParty && [...analyticsParty.options].some(o => o.value === prevAParty)) analyticsParty.value = prevAParty;
+    if (electionYear && [...electionYear.options].some(o => o.value === prevEYear)) electionYear.value = prevEYear;
+}
+
+/* =========================================================
+   LEADER TABLE (FILTER, SORT, PAGINATE)
+========================================================= */
+
+function getFilteredLeaders() {
+    const search = document.getElementById("search").value.toLowerCase().trim();
+    const party = document.getElementById("party").value;
+    const stateVal = document.getElementById("state").value;
+    const type = document.getElementById("type").value;
+    const legalFilter = document.getElementById("legalFilter").value;
+    const assetRange = document.getElementById("assetRange").value;
+
+    const filtered = leaders.filter(person => {
+        const searchMatch =
+            !search ||
+            person.name.toLowerCase().includes(search) ||
+            person.party.toLowerCase().includes(search) ||
+            person.state.toLowerCase().includes(search) ||
+            (person.constituency || "").toLowerCase().includes(search) ||
+            (person.education || "").toLowerCase().includes(search) ||
+            (person.profession || "").toLowerCase().includes(search);
+
+        const partyMatch = party === "all" || person.party === party;
+        const stateMatch = stateVal === "all" || person.state === stateVal;
+        const typeMatch = type === "all" || person.position === type;
+        const watchMatch = !state.watchlistOnly || isWatchlisted(person.id);
+
+        const cases = person.cases || [];
+        let legalMatch = true;
+        if (legalFilter === "none") legalMatch = cases.length === 0;
+        else if (legalFilter === "has-cases") legalMatch = cases.length > 0;
+        else if (legalFilter !== "all") legalMatch = cases.some(c => c.status === legalFilter);
+
+        const gross = totalAssets(person);
+        let assetMatch = true;
+        if (assetRange === "u50l") assetMatch = gross < 5000000;
+        else if (assetRange === "50l-2cr") assetMatch = gross >= 5000000 && gross < 20000000;
+        else if (assetRange === "2cr-10cr") assetMatch = gross >= 20000000 && gross < 100000000;
+        else if (assetRange === "o10cr") assetMatch = gross >= 100000000;
+
+        return searchMatch && partyMatch && stateMatch && typeMatch && watchMatch && legalMatch && assetMatch;
+    });
+
+    const { key, dir } = state.sort;
+    const mult = dir === "asc" ? 1 : -1;
+
+    filtered.sort((a, b) => {
+        let va, vb;
+        if (key === "assets") { va = totalAssets(a); vb = totalAssets(b); }
+        else if (key === "liabilities") { va = Number(a.liabilities || 0); vb = Number(b.liabilities || 0); }
+        else if (key === "netWorth") { va = netWorth(a); vb = netWorth(b); }
+        else if (key === "cases") { va = (a.cases || []).length; vb = (b.cases || []).length; }
+        else { va = String(a[key] || "").toLowerCase(); vb = String(b[key] || "").toLowerCase(); }
+
+        if (va < vb) return -1 * mult;
+        if (va > vb) return 1 * mult;
+        return 0;
+    });
+
+    return filtered;
+}
+
+function onFilterChange() {
+    state.page = 1;
+    renderLeaders();
+}
+
+function onPageSizeChange() {
+    state.pageSize = Number(document.getElementById("pageSizeSelect").value) || 10;
+    state.page = 1;
+    renderLeaders();
+}
+
+function toggleWatchlistOnly() {
+    state.watchlistOnly = !state.watchlistOnly;
+    document.getElementById("watchlistOnlyChip").classList.toggle("active", state.watchlistOnly);
+    state.page = 1;
+    renderLeaders();
+}
+
+function setSort(key) {
+    if (state.sort.key === key) {
+        state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    } else {
+        state.sort.key = key;
+        state.sort.dir = ["assets", "liabilities", "netWorth", "cases"].includes(key) ? "desc" : "asc";
+    }
+    renderLeaders();
+}
+
+function goToPage(p) {
+    state.page = p;
+    renderLeaders();
+}
+
+function renderLeaders() {
+    const filtered = getFilteredLeaders();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const startIdx = (state.page - 1) * state.pageSize;
+    const pageItems = filtered.slice(startIdx, startIdx + state.pageSize);
+
+    // Update sort header indicators
+    document.querySelectorAll("th.sortable").forEach(th => {
+        const k = th.dataset.sort;
+        const ind = th.querySelector(".sort-ind");
+        if (k === state.sort.key) {
+            th.classList.add("sorted");
+            if (ind) ind.textContent = state.sort.dir === "asc" ? "▲" : "▼";
+        } else {
+            th.classList.remove("sorted");
+            if (ind) ind.textContent = "⇅";
+        }
+    });
+
+    const tbody = document.getElementById("leaderTable");
+    tbody.innerHTML = "";
+
+    if (!pageItems.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9">
+                    <div class="empty-state">
+                        No leader records match the active filters.
+                    </div>
+                </td>
+            </tr>
+        `;
+    } else {
+        pageItems.forEach(person => {
+            const tr = document.createElement("tr");
+            const gross = totalAssets(person);
+            const nw = netWorth(person);
+            const starred = isWatchlisted(person.id);
+            const compared = isCompared(person.id);
+            const caseCount = (person.cases || []).length;
+
+            tr.innerHTML = `
+                <td>
+                    <div class="person">
+                        <div class="avatar">${escapeHtml(initials(person.name))}</div>
+                        <div>
+                            <div class="person-name">${escapeHtml(person.name)}</div>
+                            <div class="person-meta">${escapeHtml(person.constituency)} · ${escapeHtml(person.declarationYear)}</div>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="badge badge-blue">${escapeHtml(person.party)}</span></td>
+                <td>${escapeHtml(person.state)}</td>
+                <td>${escapeHtml(person.position)}</td>
+                <td>${money(gross)}</td>
+                <td>${money(person.liabilities)}</td>
+                <td><strong>${money(nw)}</strong></td>
+                <td>
+                    ${caseCount ? `<span class="badge badge-yellow">${caseCount} record${caseCount > 1 ? "s" : ""}</span>` : `<span class="badge badge-green">0</span>`}
+                </td>
+                <td>
+                    <div class="actions-cell">
+                        <button class="btn btn-light btn-sm" onclick="openProfile(${person.id})">View</button>
+                        <button class="btn-icon ${starred ? "active-star" : ""}" onclick="toggleWatchlist(${person.id})" title="${starred ? "Remove from Watchlist" : "Save to Watchlist"}">${starred ? "★" : "☆"}</button>
+                        <button class="btn-icon ${compared ? "active-cmp" : ""}" onclick="toggleCompare(${person.id})" title="${compared ? "Remove from Compare" : "Add to Compare"}">⇄</button>
+                        <button class="btn-icon" onclick="openEditorModal(${person.id})" title="Edit Record">✎</button>
+                        <button class="btn-icon danger" onclick="deleteLeader(${person.id})" title="Delete Record">✕</button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    const shownStart = total ? startIdx + 1 : 0;
+    const shownEnd = Math.min(startIdx + pageItems.length, total);
+    document.getElementById("leaderResultCount").textContent =
+        `Showing ${shownStart}–${shownEnd} of ${total} matching records (${leaders.length} total)`;
+
+    document.getElementById("paginationInfo").textContent =
+        `Page ${state.page} of ${totalPages}`;
+
+    const controls = document.getElementById("paginationControls");
+    controls.innerHTML = "";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.className = "page-btn";
+    prevBtn.textContent = "‹ Prev";
+    prevBtn.disabled = state.page <= 1;
+    prevBtn.onclick = () => goToPage(state.page - 1);
+    controls.appendChild(prevBtn);
+
+    for (let p = 1; p <= totalPages; p++) {
+        if (totalPages > 7 && Math.abs(p - state.page) > 2 && p !== 1 && p !== totalPages) continue;
+        const btn = document.createElement("button");
+        btn.className = "page-btn" + (p === state.page ? " active" : "");
+        btn.textContent = p;
+        btn.onclick = () => goToPage(p);
+        controls.appendChild(btn);
+    }
+
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "page-btn";
+    nextBtn.textContent = "Next ›";
+    nextBtn.disabled = state.page >= totalPages;
+    nextBtn.onclick = () => goToPage(state.page + 1);
+    controls.appendChild(nextBtn);
+}
+
+/* =========================================================
+   ASSET TABLE
+========================================================= */
+
+function renderAssets() {
+    const tbody = document.getElementById("assetTable");
+    tbody.innerHTML = "";
+
+    leaders.forEach(person => {
+        const a = person.assets || {};
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>
+                <button onclick="openProfile(${person.id})" style="background:none;border:none;color:var(--primary);font-weight:700;padding:0;text-align:left">
+                    ${escapeHtml(person.name)}
+                </button>
+            </td>
+            <td>${money(a.movable)}</td>
+            <td>${money(a.immovable)}</td>
+            <td>${money(a.bank)}</td>
+            <td>${money(a.investments)}</td>
+            <td>${money(a.vehicles)}</td>
+            <td>${money(a.jewellery)}</td>
+            <td><strong>${money(totalAssets(person))}</strong></td>
+            <td>${money(person.liabilities)}</td>
+            <td><strong>${money(netWorth(person))}</strong></td>
+            <td>${escapeHtml(person.declarationYear)}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+/* =========================================================
+   CASE TABLE
+========================================================= */
+
+function renderCases() {
+    const tbody = document.getElementById("caseTable");
+    const q = (document.getElementById("caseSearch")?.value || "").toLowerCase().trim();
+    const statusFilter = document.getElementById("caseStatusFilter")?.value || "all";
+
+    tbody.innerHTML = "";
+    let count = 0;
+
+    leaders.forEach(person => {
+        (person.cases || []).forEach(c => {
+            const matchesStatus = statusFilter === "all" || c.status === statusFilter;
+            const matchesSearch =
+                !q ||
+                person.name.toLowerCase().includes(q) ||
+                (c.case || "").toLowerCase().includes(q) ||
+                (c.court || "").toLowerCase().includes(q) ||
+                (c.sections || "").toLowerCase().includes(q);
+
+            if (!matchesStatus || !matchesSearch) return;
+            count++;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${escapeHtml(person.name)}</strong></td>
+                <td>${escapeHtml(c.year)}</td>
+                <td>${escapeHtml(c.case)}</td>
+                <td>${escapeHtml(c.court)}</td>
+                <td>${escapeHtml(c.sections)}</td>
+                <td>${statusBadge(c.status)}</td>
+                <td>${escapeHtml(c.outcome)}</td>
+                <td>
+                    <a href="${safeUrl(c.source)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Source</a>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    if (!count) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No legal records match the selected filter.</div></td></tr>`;
+    }
+}
+
+/* =========================================================
+   ELECTION TABLE
+========================================================= */
+
+function renderElections() {
+    const tbody = document.getElementById("electionTable");
+    const yearFilter = document.getElementById("electionYearFilter")?.value || "all";
+
+    tbody.innerHTML = "";
+    let count = 0;
+
+    leaders.forEach(person => {
+        (person.elections || []).forEach(e => {
+            if (yearFilter !== "all" && String(e.year) !== yearFilter) return;
+            count++;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${escapeHtml(person.name)}</strong></td>
+                <td>${escapeHtml(e.year)}</td>
+                <td>${escapeHtml(e.constituency)}</td>
+                <td>${Number(e.votes || 0).toLocaleString("en-IN")}</td>
+                <td><span class="badge ${e.result === "Elected" ? "badge-green" : "badge-gray"}">${escapeHtml(e.result)}</span></td>
+                <td>
+                    <a href="${safeUrl(e.affidavit)}" target="_blank" rel="noopener" class="btn btn-light btn-sm">Affidavit</a>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    });
+
+    if (!count) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No election records for this filter.</div></td></tr>`;
+    }
+}
+
+/* =========================================================
+   SOURCE LIST
+========================================================= */
+
+function renderSources() {
+    const container = document.getElementById("sourceList");
+    container.innerHTML = "";
+
+    leaders.forEach(person => {
+        (person.sources || []).forEach(source => {
+            const div = document.createElement("div");
+            div.style.cssText = `
+                padding:15px;
+                border:1px solid var(--border);
+                border-radius:10px;
+                margin-bottom:10px;
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:12px;
+                flex-wrap:wrap;
+            `;
+            div.innerHTML = `
+                <div>
+                    <strong>${escapeHtml(source.title)}</strong>
+                    <div style="color:var(--muted);margin:5px 0;font-size:13px">
+                        ${escapeHtml(person.name)} · ${escapeHtml(source.type)} · Last updated: ${escapeHtml(person.lastUpdated || person.declarationYear)}
+                    </div>
+                </div>
+                <a href="${safeUrl(source.url)}" target="_blank" rel="noopener" class="btn btn-light btn-sm" style="color:var(--primary)">
+                    Open source →
+                </a>
+            `;
+            container.appendChild(div);
+        });
+    });
+}
+
+
+/* =========================================================
+   PROFILE MODAL
+========================================================= */
+
+function openProfile(id) {
+    const person = leaders.find(x => x.id === id);
+    if (!person) return;
+
+    const gross = totalAssets(person);
+    const nw = netWorth(person);
+    const ratio = debtRatio(person).toFixed(1);
+    const starred = isWatchlisted(person.id);
+    const compared = isCompared(person.id);
+
+    const cases = (person.cases || []).length
+        ? person.cases.map(c => `
+            <tr>
+                <td>${escapeHtml(c.year)}</td>
+                <td>${escapeHtml(c.case)}</td>
+                <td>${escapeHtml(c.court)}</td>
+                <td>${statusBadge(c.status)}</td>
+                <td>${escapeHtml(c.outcome)}</td>
+            </tr>
+        `).join("")
+        : `<tr><td colspan="5">No declared legal records in dataset.</td></tr>`;
+
+    const elections = (person.elections || []).length
+        ? person.elections.map(e => `
+            <tr>
+                <td>${escapeHtml(e.year)}</td>
+                <td>${escapeHtml(e.constituency)}</td>
+                <td>${Number(e.votes || 0).toLocaleString("en-IN")}</td>
+                <td>${escapeHtml(e.result)}</td>
+            </tr>
+        `).join("")
+        : `<tr><td colspan="4">No election records attached.</td></tr>`;
+
+    document.getElementById("profileContent").innerHTML = `
+        <div class="profile-head" style="justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;gap:18px;align-items:center">
+                <div class="big-avatar">${escapeHtml(initials(person.name))}</div>
+                <div>
+                    <h2>${escapeHtml(person.name)}</h2>
+                    <p>${escapeHtml(person.position)} · ${escapeHtml(person.party)} · ${escapeHtml(person.state)}</p>
+                    <small style="color:var(--muted)">Last updated: ${escapeHtml(person.lastUpdated || person.declarationYear)}</small>
+                </div>
+            </div>
+            <div class="header-actions no-print">
+                <button class="btn btn-light btn-sm" onclick="toggleWatchlist(${person.id}); openProfile(${person.id});">
+                    ${starred ? "★ Watchlisted" : "☆ Watchlist"}
+                </button>
+                <button class="btn btn-light btn-sm" onclick="toggleCompare(${person.id}); openProfile(${person.id});">
+                    ${compared ? "✓ In Compare" : "⇄ Compare"}
+                </button>
+                <button class="btn btn-light btn-sm" onclick="closeModal(); openEditorModal(${person.id});">
+                    ✎ Edit
+                </button>
+                <button class="btn btn-light btn-sm" onclick="window.print()">
+                    Print
+                </button>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail">
+                <div class="detail-label">Constituency</div>
+                <div class="detail-value">${escapeHtml(person.constituency)}</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Education</div>
+                <div class="detail-value">${escapeHtml(person.education || "Not specified")}</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Profession</div>
+                <div class="detail-value">${escapeHtml(person.profession || "Not specified")}</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Gross Assets (${escapeHtml(person.declarationYear)})</div>
+                <div class="detail-value">${money(gross)}</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Liabilities (Debt Ratio: ${ratio}%)</div>
+                <div class="detail-value">${money(person.liabilities)}</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Net Worth</div>
+                <div class="detail-value" style="color:var(--primary)">${money(nw)}</div>
+            </div>
+        </div>
+
+        <div class="chart-grid" style="margin-bottom:24px">
+            <div>
+                <h3 style="margin-bottom:12px">Asset Breakdown</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Category</th><th>Declared Value</th></tr>
+                        <tr><td>Movable Assets</td><td>${money(person.assets.movable)}</td></tr>
+                        <tr><td>Immovable Assets</td><td>${money(person.assets.immovable)}</td></tr>
+                        <tr><td>Bank Deposits</td><td>${money(person.assets.bank)}</td></tr>
+                        <tr><td>Investments</td><td>${money(person.assets.investments)}</td></tr>
+                        <tr><td>Vehicles</td><td>${money(person.assets.vehicles)}</td></tr>
+                        <tr><td>Jewellery</td><td>${money(person.assets.jewellery)}</td></tr>
+                        <tr><td>Other Assets</td><td>${money(person.assets.other)}</td></tr>
+                        <tr><td><strong>Net Worth</strong></td><td><strong>${money(nw)}</strong></td></tr>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom:12px">Asset Allocation</h3>
+                <div id="profileDonutChart"></div>
+            </div>
+        </div>
+
+        <h3 style="margin-top:24px;margin-bottom:12px">Legal Records</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Year</th><th>Record</th><th>Court</th><th>Status</th><th>Outcome</th></tr>
+                ${cases}
+            </table>
+        </div>
+
+        <h3 style="margin-top:24px;margin-bottom:12px">Election Records</h3>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Year</th><th>Constituency</th><th>Votes</th><th>Result</th></tr>
+                ${elections}
+            </table>
+        </div>
+
+        <h3 style="margin-top:24px;margin-bottom:12px">Sources</h3>
+        ${(person.sources || []).map(s => `
+            <p style="margin:8px 0">
+                <a href="${safeUrl(s.url)}" target="_blank" rel="noopener" style="color:var(--primary)">
+                    ${escapeHtml(s.title)} (${escapeHtml(s.type)}) →
+                </a>
+            </p>
+        `).join("") || `<p style="color:var(--muted)">No linked sources.</p>`}
+    `;
+
+    renderAssetDonut("profileDonutChart", [person]);
+    document.getElementById("profileModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("profileModal").classList.remove("show");
+}
+
+document.getElementById("profileModal").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+});
+
+/* =========================================================
+   DASHBOARD STATISTICS & BADGES
+========================================================= */
+
+function updateBadges() {
+    const lBadge = document.getElementById("navLeadersBadge");
+    const cBadge = document.getElementById("navCompareBadge");
+    const wBadge = document.getElementById("navWatchBadge");
+    const aBadge = document.getElementById("navAuditBadge");
+
+    if (lBadge) {
+        lBadge.textContent = leaders.length;
+        lBadge.classList.toggle("empty", leaders.length === 0);
+    }
+    if (cBadge) {
+        cBadge.textContent = state.compareIds.length;
+        cBadge.classList.toggle("empty", state.compareIds.length === 0);
+    }
+    if (wBadge) {
+        wBadge.textContent = state.watchlist.length;
+        wBadge.classList.toggle("empty", state.watchlist.length === 0);
+    }
+    if (aBadge) {
+        aBadge.textContent = state.auditLog.length;
+        aBadge.classList.toggle("empty", state.auditLog.length === 0);
+    }
+}
+
+function updateStats() {
+    const caseCount = leaders.reduce((sum, p) => sum + (p.cases || []).length, 0);
+    const sourceCount = leaders.reduce((sum, p) => sum + (p.sources || []).length, 0);
+    const assetsTotal = leaders.reduce((sum, p) => sum + totalAssets(p), 0);
+    const liabTotal = leaders.reduce((sum, p) => sum + Number(p.liabilities || 0), 0);
+    const netTotal = assetsTotal - liabTotal;
+    const cleanCount = leaders.filter(p => (p.cases || []).length === 0).length;
+
+    document.getElementById("statLeaders").textContent = leaders.length;
+    document.getElementById("statLeadersSub").textContent = `${cleanCount} with zero declared cases`;
+
+    document.getElementById("statCases").textContent = caseCount;
+    document.getElementById("statCasesSub").textContent = `Across ${leaders.filter(p => (p.cases || []).length > 0).length} records`;
+
+    document.getElementById("statAssets").textContent = compactMoney(netTotal);
+    document.getElementById("statAssetsSub").textContent = `Gross ${compactMoney(assetsTotal)} · Debt ${compactMoney(liabTotal)}`;
+
+    document.getElementById("statSources").textContent = sourceCount;
+    document.getElementById("statSourcesSub").textContent = `${state.watchlist.length} bookmarked in watchlist`;
+
+    updateBadges();
+}
+
+/* =========================================================
+   CHARTS & SVG VISUALIZATIONS
+========================================================= */
+
+function showSvgTooltip(evt, title, body) {
+    const tip = document.getElementById("svgTooltip");
+    if (!tip) return;
+    tip.innerHTML = `<strong>${escapeHtml(title)}</strong><br>${escapeHtml(body)}`;
+    tip.style.display = "block";
+    tip.style.left = Math.min(window.innerWidth - 270, evt.clientX + 14) + "px";
+    tip.style.top = Math.min(window.innerHeight - 90, evt.clientY + 14) + "px";
+}
+
+function hideSvgTooltip() {
+    const tip = document.getElementById("svgTooltip");
+    if (tip) tip.style.display = "none";
+}
+
+document.addEventListener("mousemove", evt => {
+    const target = evt.target && evt.target.closest ? evt.target.closest("[data-tip-title]") : null;
+    if (target) {
+        showSvgTooltip(evt, target.getAttribute("data-tip-title"), target.getAttribute("data-tip-body") || "");
+    } else {
+        hideSvgTooltip();
+    }
+});
+
+function renderCharts() {
+    const partyCount = {};
+    const stateCount = {};
+
+    leaders.forEach(p => {
+        partyCount[p.party] = (partyCount[p.party] || 0) + 1;
+        stateCount[p.state] = (stateCount[p.state] || 0) + 1;
+    });
+
+    drawBars("partyChart", partyCount);
+    drawBars("stateChart", stateCount);
+    renderAssetDonut("overviewAssetDonut", leaders);
+    renderLegalBreakdown();
+}
+
+function drawBars(elementId, data) {
+    const container = document.getElementById(elementId);
+    if (!container) return;
+    container.innerHTML = "";
+
+    const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
+    if (!entries.length) {
+        container.innerHTML = `<div class="empty-state">No data available</div>`;
+        return;
+    }
+    const max = Math.max(...entries.map(e => e[1]), 1);
+
+    entries.forEach(([label, value]) => {
+        const div = document.createElement("div");
+        div.className = "bar";
+        const percentage = (value / max) * 100;
+        div.innerHTML = `
+            <div class="bar-label">
+                <span>${escapeHtml(label)}</span>
+                <strong>${escapeHtml(value)}</strong>
+            </div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width:${percentage}%"></div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function renderLegalBreakdown() {
+    const stages = ["Complaint", "FIR", "Investigation", "Chargesheet", "Trial", "Acquitted", "Convicted"];
+    const counts = {};
+    stages.forEach(s => counts[s] = 0);
+    leaders.forEach(p => {
+        (p.cases || []).forEach(c => {
+            counts[c.status] = (counts[c.status] || 0) + 1;
+        });
+    });
+    const nonZero = Object.fromEntries(Object.entries(counts).filter(([, v]) => v > 0));
+    if (!Object.keys(nonZero).length) {
+        document.getElementById("overviewLegalChart").innerHTML = `<div class="empty-state">No legal records in dataset.</div>`;
+        return;
+    }
+    drawBars("overviewLegalChart", nonZero);
+}
+
+function renderAssetDonut(containerId, items) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const cats = [
+        { key: "immovable", label: "Immovable", color: "#2563eb" },
+        { key: "investments", label: "Investments", color: "#7c3aed" },
+        { key: "movable", label: "Movable", color: "#06b6d4" },
+        { key: "bank", label: "Bank Deposits", color: "#10b981" },
+        { key: "vehicles", label: "Vehicles", color: "#f59e0b" },
+        { key: "jewellery", label: "Jewellery", color: "#ec4899" },
+        { key: "other", label: "Other", color: "#64748b" }
+    ];
+
+    const totals = cats.map(c => ({
+        ...c,
+        value: items.reduce((sum, p) => sum + Number((p.assets || {})[c.key] || 0), 0)
+    })).filter(c => c.value > 0);
+
+    const grand = totals.reduce((s, c) => s + c.value, 0);
+    if (!grand) {
+        container.innerHTML = `<div class="empty-state">No declared asset values.</div>`;
+        return;
+    }
+
+    const r = 68;
+    const cx = 92;
+    const cy = 92;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    const slices = totals.map(c => {
+        const frac = c.value / grand;
+        const dash = frac * circ;
+        const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="${c.color}" stroke-width="26"
+            stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}"
+            stroke-dashoffset="${(-offset).toFixed(2)}"
+            transform="rotate(-90 ${cx} ${cy})"
+            style="cursor:pointer"
+            data-tip-title="${escapeHtml(c.label)}"
+            data-tip-body="${escapeHtml(compactMoney(c.value) + ' (' + (frac * 100).toFixed(1) + '%)')}" />`;
+        offset += dash;
+        return seg;
+    }).join("");
+
+    const legend = totals.map(c => `
+        <div class="legend-item">
+            <div class="legend-left">
+                <span class="legend-dot" style="background:${c.color}"></span>
+                <span>${escapeHtml(c.label)}</span>
+            </div>
+            <strong>${compactMoney(c.value)} <span style="color:var(--muted);font-weight:500">(${((c.value / grand) * 100).toFixed(0)}%)</span></strong>
+        </div>
+    `).join("");
+
+    container.innerHTML = `
+        <div class="donut-layout">
+            <svg width="184" height="184" viewBox="0 0 184 184">
+                ${slices}
+                <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">${compactMoney(grand)}</text>
+                <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--muted)" font-size="10">GROSS ASSETS</text>
+            </svg>
+            <div class="legend-list">${legend}</div>
+        </div>
+    `;
+}
+
+/* =========================================================
+   ANALYTICS LAB
+========================================================= */
+
+function renderAnalytics() {
+    const partyFilter = document.getElementById("analyticsPartyFilter")?.value || "all";
+    const subset = partyFilter === "all" ? leaders : leaders.filter(p => p.party === partyFilter);
+
+    const kpiWrap = document.getElementById("analyticsKpis");
+    if (!subset.length) {
+        kpiWrap.innerHTML = "";
+        document.getElementById("wealthComparisonSvg").innerHTML = `<div class="empty-state">No records for selection.</div>`;
+        document.getElementById("analyticsDonut").innerHTML = "";
+        document.getElementById("analyticsLeaderboard").innerHTML = "";
+        return;
+    }
+
+    const grossList = subset.map(p => totalAssets(p));
+    const netList = subset.map(p => netWorth(p));
+    const avgNet = netList.reduce((a, b) => a + b, 0) / subset.length;
+    const sortedNet = [...netList].sort((a, b) => a - b);
+    const mid = Math.floor(sortedNet.length / 2);
+    const medianNet = sortedNet.length % 2 ? sortedNet[mid] : (sortedNet[mid - 1] + sortedNet[mid]) / 2;
+    const avgDebtRatio = subset.reduce((s, p) => s + debtRatio(p), 0) / subset.length;
+    const totalVotes = subset.reduce((s, p) => s + (p.elections || []).reduce((vs, e) => vs + Number(e.votes || 0), 0), 0);
+
+    kpiWrap.innerHTML = `
+        <div class="stat-card">
+            <div class="stat-top"><span>Average Net Worth</span><div class="stat-icon">₹</div></div>
+            <div class="stat-value">${compactMoney(avgNet)}</div>
+            <div class="stat-label">Across ${subset.length} leader(s)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Median Net Worth</span><div class="stat-icon">≈</div></div>
+            <div class="stat-value">${compactMoney(medianNet)}</div>
+            <div class="stat-label">Reduces outlier skew</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Avg Debt-to-Asset</span><div class="stat-icon">%</div></div>
+            <div class="stat-value">${avgDebtRatio.toFixed(1)}%</div>
+            <div class="stat-label">Max gross: ${compactMoney(Math.max(...grossList))}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Cumulative Votes</span><div class="stat-icon">▤</div></div>
+            <div class="stat-value">${totalVotes.toLocaleString("en-IN")}</div>
+            <div class="stat-label">Recorded across affidavits</div>
+        </div>
+    `;
+
+    // Grouped horizontal SVG bars: Gross Assets vs Liabilities
+    const ranked = [...subset].sort((a, b) => netWorth(b) - netWorth(a));
+    const maxVal = Math.max(...ranked.map(p => Math.max(totalAssets(p), Number(p.liabilities || 0))), 1);
+    const rowH = 44;
+    const leftPad = 155;
+    const chartW = 520;
+    const svgH = ranked.length * rowH + 34;
+
+    const barsSvg = ranked.map((p, i) => {
+        const y = i * rowH + 10;
+        const gross = totalAssets(p);
+        const liab = Number(p.liabilities || 0);
+        const gw = Math.max(2, (gross / maxVal) * (chartW - leftPad - 70));
+        const lw = Math.max(0, (liab / maxVal) * (chartW - leftPad - 70));
+        return `
+            <g>
+                <text x="${leftPad - 10}" y="${y + 15}" text-anchor="end" fill="var(--text)" font-size="12" font-weight="600">${escapeHtml(p.name.slice(0, 20))}</text>
+                <rect x="${leftPad}" y="${y + 3}" width="${gw.toFixed(1)}" height="12" rx="4" fill="#2563eb"
+                    style="cursor:pointer"
+                    data-tip-title="${escapeHtml(p.name)}"
+                    data-tip-body="${escapeHtml('Gross: ' + money(gross) + ' · Net: ' + money(netWorth(p)))}" />
+                <text x="${(leftPad + gw + 6).toFixed(1)}" y="${y + 13}" fill="var(--muted)" font-size="10">${compactMoney(gross)}</text>
+                <rect x="${leftPad}" y="${y + 18}" width="${lw.toFixed(1)}" height="9" rx="4" fill="#ef4444"
+                    style="cursor:pointer"
+                    data-tip-title="${escapeHtml(p.name + ' (Liabilities)')}"
+                    data-tip-body="${escapeHtml(money(liab) + ' (' + debtRatio(p).toFixed(1) + '% of gross)')}" />
+            </g>
+        `;
+    }).join("");
+
+    document.getElementById("wealthComparisonSvg").innerHTML = `
+        <div style="display:flex;gap:16px;font-size:12px;margin-bottom:8px;color:var(--muted)">
+            <span><span style="display:inline-block;width:10px;height:10px;background:#2563eb;border-radius:2px;margin-right:5px"></span>Gross Assets</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#ef4444;border-radius:2px;margin-right:5px"></span>Liabilities</span>
+        </div>
+        <svg viewBox="0 0 ${chartW} ${svgH}" width="100%" style="min-width:420px;display:block">
+            ${barsSvg}
+        </svg>
+    `;
+
+    renderAssetDonut("analyticsDonut", subset);
+
+    const lb = document.getElementById("analyticsLeaderboard");
+    lb.innerHTML = ranked.map((p, idx) => `
+        <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td>
+                <button onclick="openProfile(${p.id})" style="background:none;border:none;color:var(--primary);font-weight:700;padding:0">
+                    ${escapeHtml(p.name)}
+                </button>
+            </td>
+            <td><span class="badge badge-blue">${escapeHtml(p.party)}</span></td>
+            <td>${money(totalAssets(p))}</td>
+            <td>${money(p.liabilities)}</td>
+            <td><strong>${money(netWorth(p))}</strong></td>
+            <td>
+                <span class="badge ${debtRatio(p) > 35 ? "badge-red" : debtRatio(p) > 15 ? "badge-yellow" : "badge-green"}">
+                    ${debtRatio(p).toFixed(1)}%
+                </span>
+            </td>
+            <td>${(p.cases || []).length}</td>
+        </tr>
+    `).join("");
+}
+
+/* =========================================================
+   SIDE-BY-SIDE COMPARE
+========================================================= */
+
+function toggleCompare(id) {
+    const idx = state.compareIds.indexOf(id);
+    if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+        showToast("Removed from comparison");
+    } else {
+        if (state.compareIds.length >= 3) {
+            state.compareIds.shift();
+        }
+        state.compareIds.push(id);
+        showToast("Added to comparison (" + state.compareIds.length + "/3)");
+    }
+    saveState();
+    updateBadges();
+    renderLeaders();
+}
+
+function setCompareSlot(slotIndex, rawVal) {
+    const id = Number(rawVal);
+    if (!id) {
+        state.compareIds.splice(slotIndex, 1);
+    } else {
+        state.compareIds = state.compareIds.filter((x, i) => x !== id && i !== slotIndex);
+        state.compareIds[slotIndex] = id;
+        state.compareIds = state.compareIds.filter(Boolean).slice(0, 3);
+    }
+    saveState();
+    updateBadges();
+    renderCompare();
+}
+
+function clearCompare() {
+    state.compareIds = [];
+    saveState();
+    updateBadges();
+    renderCompare();
+    renderLeaders();
+}
+
+function renderCompare() {
+    for (let i = 0; i < 3; i++) {
+        const sel = document.getElementById("cmpSlot" + i);
+        if (!sel) continue;
+        sel.innerHTML = `<option value="">-- Select Leader --</option>` +
+            leaders.map(p => `<option value="${p.id}" ${state.compareIds[i] === p.id ? "selected" : ""}>${escapeHtml(p.name)} (${escapeHtml(p.party)})</option>`).join("");
+    }
+
+    const selected = state.compareIds.map(id => leaders.find(p => p.id === id)).filter(Boolean);
+    const chartWrap = document.getElementById("compareChartWrap");
+    const matrixWrap = document.getElementById("compareMatrixWrap");
+
+    if (selected.length < 2) {
+        chartWrap.innerHTML = "";
+        matrixWrap.innerHTML = `<div class="empty-state">Select at least 2 leaders above (or click ⇄ in the Leaders table) to view side-by-side comparison.</div>`;
+        return;
+    }
+
+    const maxG = Math.max(...selected.map(p => totalAssets(p)), 1);
+    const barSvg = selected.map((p, idx) => {
+        const y = idx * 46 + 10;
+        const gw = (totalAssets(p) / maxG) * 320;
+        const nw = (Math.max(0, netWorth(p)) / maxG) * 320;
+        return `
+            <text x="145" y="${y + 16}" text-anchor="end" fill="var(--text)" font-size="12" font-weight="700">${escapeHtml(p.name.slice(0, 18))}</text>
+            <rect x="155" y="${y + 4}" width="${gw.toFixed(1)}" height="12" rx="4" fill="#2563eb"></rect>
+            <rect x="155" y="${y + 20}" width="${nw.toFixed(1)}" height="12" rx="4" fill="#10b981"></rect>
+            <text x="${(162 + gw).toFixed(1)}" y="${y + 14}" fill="var(--muted)" font-size="11">${compactMoney(totalAssets(p))} Gross</text>
+        `;
+    }).join("");
+
+    chartWrap.innerHTML = `
+        <div class="panel" style="padding:18px;margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px">
+                <strong>Financial Scale Comparison</strong>
+                <div style="font-size:12px;color:var(--muted)">
+                    <span style="margin-right:12px"><span style="display:inline-block;width:10px;height:10px;background:#2563eb;border-radius:2px;margin-right:5px"></span>Gross Assets</span>
+                    <span><span style="display:inline-block;width:10px;height:10px;background:#10b981;border-radius:2px;margin-right:5px"></span>Net Worth</span>
+                </div>
+            </div>
+            <svg viewBox="0 0 580 ${selected.length * 46 + 20}" width="100%" style="max-height:190px;display:block">
+                ${barSvg}
+            </svg>
+        </div>
+    `;
+
+    const maxNet = Math.max(...selected.map(p => netWorth(p)));
+    const minCases = Math.min(...selected.map(p => (p.cases || []).length));
+
+    const rows = [
+        ["Party & State", p => `<span class="badge badge-blue">${escapeHtml(p.party)}</span> ${escapeHtml(p.state)}`],
+        ["Position", p => escapeHtml(p.position)],
+        ["Constituency", p => escapeHtml(p.constituency)],
+        ["Education", p => escapeHtml(p.education || "—")],
+        ["Declaration Year", p => escapeHtml(p.declarationYear)],
+        ["Gross Assets", p => `<strong>${money(totalAssets(p))}</strong>`],
+        ["Liabilities", p => money(p.liabilities)],
+        ["Net Worth", p => `<span class="${netWorth(p) === maxNet ? "compare-win" : ""}">${money(netWorth(p))}</span>`],
+        ["Debt-to-Asset Ratio", p => `${debtRatio(p).toFixed(1)}%`],
+        ["Immovable Assets", p => money((p.assets || {}).immovable)],
+        ["Movable + Bank + Inv.", p => money(Number((p.assets || {}).movable || 0) + Number((p.assets || {}).bank || 0) + Number((p.assets || {}).investments || 0))],
+        ["Declared Cases", p => `<span class="${(p.cases || []).length === minCases ? "compare-win" : "compare-warn"}">${(p.cases || []).length}</span>`],
+        ["Legal Statuses", p => (p.cases || []).length ? p.cases.map(c => statusBadge(c.status)).join(" ") : `<span class="badge badge-green">Clean</span>`],
+        ["Latest Election", p => {
+            const e = (p.elections || [])[0];
+            return e ? `${escapeHtml(e.year)} · ${Number(e.votes || 0).toLocaleString("en-IN")} votes (${escapeHtml(e.result)})` : "—";
+        }]
+    ];
+
+    matrixWrap.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    ${selected.map(p => `<th>${escapeHtml(p.name)}</th>`).join("")}
+                </tr>
+            </thead>
+            <tbody>
+                ${rows.map(([label, fn]) => `
+                    <tr>
+                        <td><strong>${label}</strong></td>
+                        ${selected.map(p => `<td>${fn(p)}</td>`).join("")}
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+/* =========================================================
+   WATCHLIST & RESEARCH NOTES
+========================================================= */
+
+function toggleWatchlist(id) {
+    const idx = state.watchlist.indexOf(id);
+    const person = leaders.find(p => p.id === id);
+    if (idx >= 0) {
+        state.watchlist.splice(idx, 1);
+        showToast("Removed from watchlist");
+        if (person) logAudit("WATCHLIST", person.name, "Removed from watchlist");
+    } else {
+        state.watchlist.push(id);
+        showToast("Saved to watchlist");
+        if (person) logAudit("WATCHLIST", person.name, "Pinned to watchlist");
+    }
+    saveState();
+    updateStats();
+    renderLeaders();
+}
+
+function saveWatchNote(id, value) {
+    state.watchNotes[id] = value;
+    saveState();
+}
+
+function compareWatchlist() {
+    if (state.watchlist.length < 2) {
+        showToast("Bookmark at least 2 leaders first");
+        return;
+    }
+    state.compareIds = state.watchlist.slice(0, 3);
+    saveState();
+    updateBadges();
+    showSectionById("compare");
+}
+
+function renderWatchlist() {
+    const wrap = document.getElementById("watchlistContainer");
+    const items = state.watchlist.map(id => leaders.find(p => p.id === id)).filter(Boolean);
+    if (!items.length) {
+        wrap.innerHTML = `<div class="empty-state">No leaders pinned yet. Click ☆ on any leader in the Leaders table or Profile modal.</div>`;
+        return;
+    }
+
+    wrap.innerHTML = `<div class="watchlist-grid">` + items.map(p => `
+        <div class="watch-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+                <div class="person">
+                    <div class="avatar">${escapeHtml(initials(p.name))}</div>
+                    <div>
+                        <div class="person-name">${escapeHtml(p.name)}</div>
+                        <div class="person-meta">${escapeHtml(p.party)} · ${escapeHtml(p.state)} · ${escapeHtml(p.position)}</div>
+                    </div>
+                </div>
+                <button class="btn-icon active-star" onclick="toggleWatchlist(${p.id}); renderWatchlist();" title="Remove">★</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px;border-radius:8px;background:var(--bg)">
+                <div><span style="color:var(--muted)">Net Worth</span><br><strong>${compactMoney(netWorth(p))}</strong></div>
+                <div><span style="color:var(--muted)">Debt Ratio</span><br><strong>${debtRatio(p).toFixed(1)}%</strong></div>
+                <div><span style="color:var(--muted)">Cases</span><br><strong>${(p.cases || []).length}</strong></div>
+            </div>
+
+            <div>
+                <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:5px">Research Note</label>
+                <textarea class="watch-note" placeholder="Add verification notes or follow-up links..." oninput="saveWatchNote(${p.id}, this.value)">${escapeHtml(state.watchNotes[p.id] || "")}</textarea>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button class="btn btn-light btn-sm" onclick="toggleCompare(${p.id})">⇄ Compare</button>
+                <button class="btn btn-primary btn-sm" onclick="openProfile(${p.id})">Open Profile</button>
+            </div>
+        </div>
+    `).join("") + `</div>`;
+}
+
+/* =========================================================
+   RECORD EDITOR (ADD / EDIT / DELETE)
+========================================================= */
+
+function addCaseFormRow(c = {}) {
+    const wrap = document.getElementById("editorCasesWrap");
+    const div = document.createElement("div");
+    div.className = "sub-record-card case-row";
+    const statuses = ["Complaint", "FIR", "Investigation", "Chargesheet", "Trial", "Acquitted", "Convicted"];
+    div.innerHTML = `
+        <div class="sub-record-head">
+            <span>Legal Record</span>
+            <button type="button" class="btn btn-light btn-sm" onclick="this.closest('.sub-record-card').remove()">Remove</button>
+        </div>
+        <div class="form-grid-3">
+            <div class="form-group"><label>Year</label><input class="c-year" type="number" value="${escapeHtml(c.year || 2024)}"></div>
+            <div class="form-group"><label>Case / Description</label><input class="c-case" type="text" value="${escapeHtml(c.case || "")}" placeholder="Case title"></div>
+            <div class="form-group"><label>Court</label><input class="c-court" type="text" value="${escapeHtml(c.court || "")}" placeholder="Court name"></div>
+            <div class="form-group"><label>Sections</label><input class="c-sections" type="text" value="${escapeHtml(c.sections || "")}" placeholder="As declared"></div>
+            <div class="form-group"><label>Status</label>
+                <select class="c-status">
+                    ${statuses.map(s => `<option value="${s}" ${c.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                </select>
+            </div>
+            <div class="form-group"><label>Outcome</label><input class="c-outcome" type="text" value="${escapeHtml(c.outcome || "Pending")}"></div>
+        </div>
+        <div class="form-group" style="margin-top:8px"><label>Source URL</label><input class="c-source" type="url" value="${escapeHtml(c.source || "https://ecourts.gov.in/")}"></div>
+    `;
+    wrap.appendChild(div);
+}
+
+function addElectionFormRow(e = {}) {
+    const wrap = document.getElementById("editorElectionsWrap");
+    const div = document.createElement("div");
+    div.className = "sub-record-card election-row";
+    div.innerHTML = `
+        <div class="sub-record-head">
+            <span>Election Cycle</span>
+            <button type="button" class="btn btn-light btn-sm" onclick="this.closest('.sub-record-card').remove()">Remove</button>
+        </div>
+        <div class="form-grid-3">
+            <div class="form-group"><label>Year</label><input class="e-year" type="number" value="${escapeHtml(e.year || 2024)}"></div>
+            <div class="form-group"><label>Constituency</label><input class="e-const" type="text" value="${escapeHtml(e.constituency || "")}"></div>
+            <div class="form-group"><label>Votes</label><input class="e-votes" type="number" min="0" value="${escapeHtml(e.votes || 0)}"></div>
+            <div class="form-group"><label>Result</label>
+                <select class="e-result">
+                    <option value="Elected" ${e.result !== "Runner-up" ? "selected" : ""}>Elected</option>
+                    <option value="Runner-up" ${e.result === "Runner-up" ? "selected" : ""}>Runner-up</option>
+                    <option value="Contested" ${e.result === "Contested" ? "selected" : ""}>Contested</option>
+                </select>
+            </div>
+            <div class="form-group" style="grid-column:span 2"><label>Affidavit URL</label><input class="e-affidavit" type="url" value="${escapeHtml(e.affidavit || "https://eci.gov.in/")}"></div>
+        </div>
+    `;
+    wrap.appendChild(div);
+}
+
+function addSourceFormRow(s = {}) {
+    const wrap = document.getElementById("editorSourcesWrap");
+    const div = document.createElement("div");
+    div.className = "sub-record-card source-row";
+    div.innerHTML = `
+        <div class="sub-record-head">
+            <span>Source Document</span>
+            <button type="button" class="btn btn-light btn-sm" onclick="this.closest('.sub-record-card').remove()">Remove</button>
+        </div>
+        <div class="form-grid-3">
+            <div class="form-group"><label>Title</label><input class="s-title" type="text" value="${escapeHtml(s.title || "")}" placeholder="Official Affidavit"></div>
+            <div class="form-group"><label>Type</label><input class="s-type" type="text" value="${escapeHtml(s.type || "Election")}" placeholder="Government / Election / Court"></div>
+            <div class="form-group"><label>URL</label><input class="s-url" type="url" value="${escapeHtml(s.url || "https://eci.gov.in/")}"></div>
+        </div>
+    `;
+    wrap.appendChild(div);
+}
+
+function updateLiveAssetCalc() {
+    const ids = ["fMovable", "fImmovable", "fBank", "fInvestments", "fVehicles", "fJewellery", "fOther"];
+    const gross = ids.reduce((sum, id) => sum + Number(document.getElementById(id).value || 0), 0);
+    const liab = Number(document.getElementById("fLiabilities").value || 0);
+    document.getElementById("liveGross").textContent = money(gross);
+    document.getElementById("liveLiab").textContent = money(liab);
+    document.getElementById("liveNet").textContent = money(gross - liab);
+}
+
+function openEditorModal(id = null) {
+    const isEdit = id !== null && id !== undefined;
+    const person = isEdit ? leaders.find(p => p.id === id) : null;
+
+    document.getElementById("editorModalTitle").textContent = person ? `Edit Record: ${person.name}` : "Add New Leader Record";
+    document.getElementById("editLeaderId").value = person ? person.id : "";
+    document.getElementById("fName").value = person ? person.name : "";
+    document.getElementById("fParty").value = person ? person.party : "";
+    document.getElementById("fState").value = person ? person.state : "";
+    document.getElementById("fPosition").value = person ? person.position : "MP";
+    document.getElementById("fConstituency").value = person ? person.constituency : "";
+    document.getElementById("fYear").value = person ? person.declarationYear : "2025-26";
+    document.getElementById("fEducation").value = person ? (person.education || "") : "";
+    document.getElementById("fProfession").value = person ? (person.profession || "") : "";
+
+    const a = person ? (person.assets || {}) : {};
+    document.getElementById("fMovable").value = a.movable || 0;
+    document.getElementById("fImmovable").value = a.immovable || 0;
+    document.getElementById("fBank").value = a.bank || 0;
+    document.getElementById("fInvestments").value = a.investments || 0;
+    document.getElementById("fVehicles").value = a.vehicles || 0;
+    document.getElementById("fJewellery").value = a.jewellery || 0;
+    document.getElementById("fOther").value = a.other || 0;
+    document.getElementById("fLiabilities").value = person ? (person.liabilities || 0) : 0;
+    document.getElementById("fChangeNote").value = "";
+
+    document.getElementById("editorCasesWrap").innerHTML = "";
+    document.getElementById("editorElectionsWrap").innerHTML = "";
+    document.getElementById("editorSourcesWrap").innerHTML = "";
+
+    if (person) {
+        (person.cases || []).forEach(c => addCaseFormRow(c));
+        (person.elections || []).forEach(e => addElectionFormRow(e));
+        (person.sources || []).forEach(s => addSourceFormRow(s));
+    } else {
+        addElectionFormRow({ year: 2024, result: "Elected" });
+        addSourceFormRow({ title: "Election Affidavit", type: "Election" });
+    }
+
+    updateLiveAssetCalc();
+    document.getElementById("editorModal").classList.add("show");
+}
+
+function closeEditorModal() {
+    document.getElementById("editorModal").classList.remove("show");
+}
+
+document.getElementById("editorModal").addEventListener("click", function(e) {
+    if (e.target === this) closeEditorModal();
+});
+
+function saveLeaderForm(event) {
+    event.preventDefault();
+    const editId = Number(document.getElementById("editLeaderId").value);
+    const today = new Date().toISOString().slice(0, 10);
+
+    const cases = [...document.querySelectorAll("#editorCasesWrap .case-row")].map(row => ({
+        year: Number(row.querySelector(".c-year").value || 2024),
+        case: row.querySelector(".c-case").value.trim() || "Declared record",
+        court: row.querySelector(".c-court").value.trim() || "Not specified",
+        sections: row.querySelector(".c-sections").value.trim() || "As declared",
+        status: row.querySelector(".c-status").value,
+        outcome: row.querySelector(".c-outcome").value.trim() || "Pending",
+        source: row.querySelector(".c-source").value.trim() || "https://ecourts.gov.in/"
+    }));
+
+    const elections = [...document.querySelectorAll("#editorElectionsWrap .election-row")].map(row => ({
+        year: Number(row.querySelector(".e-year").value || 2024),
+        constituency: row.querySelector(".e-const").value.trim() || document.getElementById("fConstituency").value.trim(),
+        votes: Number(row.querySelector(".e-votes").value || 0),
+        result: row.querySelector(".e-result").value,
+        affidavit: row.querySelector(".e-affidavit").value.trim() || "https://eci.gov.in/"
+    }));
+
+    const sources = [...document.querySelectorAll("#editorSourcesWrap .source-row")].map(row => ({
+        title: row.querySelector(".s-title").value.trim() || "Public Record",
+        type: row.querySelector(".s-type").value.trim() || "Government",
+        url: row.querySelector(".s-url").value.trim() || "https://eci.gov.in/"
+    }));
+
+    const record = {
+        id: editId || (Math.max(0, ...state.leaders.map(x => x.id)) + 1),
+        name: document.getElementById("fName").value.trim(),
+        party: document.getElementById("fParty").value.trim(),
+        state: document.getElementById("fState").value.trim(),
+        position: document.getElementById("fPosition").value,
+        constituency: document.getElementById("fConstituency").value.trim(),
+        education: document.getElementById("fEducation").value.trim() || "Not specified",
+        profession: document.getElementById("fProfession").value.trim() || "Public service",
+        declarationYear: document.getElementById("fYear").value.trim() || "2025-26",
+        lastUpdated: today,
+        assets: {
+            movable: Number(document.getElementById("fMovable").value || 0),
+            immovable: Number(document.getElementById("fImmovable").value || 0),
+            bank: Number(document.getElementById("fBank").value || 0),
+            investments: Number(document.getElementById("fInvestments").value || 0),
+            vehicles: Number(document.getElementById("fVehicles").value || 0),
+            jewellery: Number(document.getElementById("fJewellery").value || 0),
+            other: Number(document.getElementById("fOther").value || 0)
+        },
+        liabilities: Number(document.getElementById("fLiabilities").value || 0),
+        cases,
+        elections,
+        sources
+    };
+
+    const note = document.getElementById("fChangeNote").value.trim();
+
+    if (editId) {
+        const idx = state.leaders.findIndex(x => x.id === editId);
+        if (idx >= 0) state.leaders[idx] = record;
+        logAudit("EDIT", record.name, note || `Updated record (${record.declarationYear})`);
+        showToast("Record updated");
+    } else {
+        state.leaders.unshift(record);
+        logAudit("ADD", record.name, note || `Added ${record.position} (${record.party}, ${record.state})`);
+        showToast("New record added");
+    }
+
+    closeEditorModal();
+    refreshAll();
+}
+
+function deleteLeader(id) {
+    const person = state.leaders.find(p => p.id === id);
+    if (!person) return;
+    if (!confirm(`Delete record for "${person.name}"? This action is recorded in the audit log.`)) return;
+
+    state.leaders = state.leaders.filter(p => p.id !== id);
+    state.watchlist = state.watchlist.filter(x => x !== id);
+    state.compareIds = state.compareIds.filter(x => x !== id);
+    delete state.watchNotes[id];
+
+    logAudit("DELETE", person.name, `Deleted ${person.party} (${person.state}) record`);
+    refreshAll();
+    showToast("Record deleted");
+}
+
+/* =========================================================
+   DATA IMPORT / EXPORT & AUDIT LOG
+========================================================= */
+
+function exportCSV(onlyFiltered = false) {
+    const sourceList = onlyFiltered ? getFilteredLeaders() : leaders;
+    const rows = [[
+        "Name", "Party", "State", "Position", "Constituency",
+        "Movable Assets", "Immovable Assets", "Bank", "Investments",
+        "Vehicles", "Jewellery", "Other Assets", "Total Assets",
+        "Liabilities", "Net Worth", "Declaration Year", "Cases"
+    ]];
+
+    sourceList.forEach(p => {
+        const a = p.assets || {};
+        rows.push([
+            p.name, p.party, p.state, p.position, p.constituency,
+            a.movable || 0, a.immovable || 0, a.bank || 0, a.investments || 0,
+            a.vehicles || 0, a.jewellery || 0, a.other || 0, totalAssets(p),
+            p.liabilities || 0, netWorth(p), p.declarationYear, (p.cases || []).length
+        ]);
+    });
+
+    const csv = rows.map(row =>
+        row.map(value => `"${String(value ?? "").replaceAll('"', '""')}"`).join(",")
+    ).join("\n");
+
+    downloadBlob(csv, "text/csv;charset=utf-8;", onlyFiltered ? "india-public-accountability-filtered.csv" : "india-public-accountability.csv");
+    showToast(`Exported ${sourceList.length} records to CSV`);
+}
+
+function exportJSON() {
+    const json = JSON.stringify(state.leaders, null, 2);
+    downloadBlob(json, "application/json", "india-public-accountability.json");
+    showToast(`Exported ${state.leaders.length} records to JSON`);
+}
+
+function downloadBlob(content, mime, filename) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function parseCsvLine(line) {
+    const out = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === "," && !inQuotes) { out.push(cur); cur = ""; }
+        else cur += ch;
+    }
+    out.push(cur);
+    return out;
+}
+
+function normalizeImportedLeader(raw, fallbackId) {
+    const a = raw.assets || {};
+    return {
+        id: Number(raw.id) || fallbackId,
+        name: String(raw.name || "Imported Leader").trim(),
+        party: String(raw.party || "IND").trim(),
+        state: String(raw.state || "India").trim(),
+        position: String(raw.position || "MP").trim(),
+        constituency: String(raw.constituency || "General").trim(),
+        education: String(raw.education || "Publicly declared"),
+        profession: String(raw.profession || "Public service"),
+        declarationYear: String(raw.declarationYear || "2025"),
+        lastUpdated: raw.lastUpdated || new Date().toISOString().slice(0, 10),
+        assets: {
+            movable: Number(a.movable || 0),
+            immovable: Number(a.immovable || 0),
+            bank: Number(a.bank || 0),
+            investments: Number(a.investments || 0),
+            vehicles: Number(a.vehicles || 0),
+            jewellery: Number(a.jewellery || 0),
+            other: Number(a.other || 0)
+        },
+        liabilities: Number(raw.liabilities || 0),
+        cases: Array.isArray(raw.cases) ? raw.cases : [],
+        elections: Array.isArray(raw.elections) ? raw.elections : [],
+        sources: Array.isArray(raw.sources) ? raw.sources : []
+    };
+}
+
+function handleFileImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    processImportFile(file);
+    event.target.value = "";
+}
+
+function processImportFile(file) {
+    const mode = document.querySelector('input[name="importMode"]:checked')?.value || "merge";
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const text = String(e.target.result || "");
+            let incoming = [];
+
+            if (file.name.toLowerCase().endsWith(".json")) {
+                const parsed = JSON.parse(text);
+                if (!Array.isArray(parsed)) throw new Error("JSON must be an array of leader objects.");
+                let nextId = Math.max(0, ...state.leaders.map(x => x.id)) + 1;
+                incoming = parsed.map(item => normalizeImportedLeader(item, nextId++));
+            } else {
+                const lines = text.split(/\r?\n/).filter(l => l.trim());
+                if (lines.length < 2) throw new Error("CSV must include a header row and at least one record.");
+                const headers = parseCsvLine(lines[0]).map(h => h.trim().toLowerCase());
+                const idx = name => headers.indexOf(name);
+                let nextId = Math.max(0, ...state.leaders.map(x => x.id)) + 1;
+
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCsvLine(lines[i]);
+                    const get = (h, def = "") => (idx(h) >= 0 && cols[idx(h)] !== undefined ? cols[idx(h)].trim() : def);
+                    incoming.push(normalizeImportedLeader({
+                        name: get("name", "Leader " + i),
+                        party: get("party", "IND"),
+                        state: get("state", "India"),
+                        position: get("position", "MP"),
+                        constituency: get("constituency", "General"),
+                        declarationYear: get("declaration year", "2025"),
+                        liabilities: Number(get("liabilities", 0)),
+                        assets: {
+                            movable: Number(get("movable assets", 0)),
+                            immovable: Number(get("immovable assets", 0)),
+                            bank: Number(get("bank", 0)),
+                            investments: Number(get("investments", 0)),
+                            vehicles: Number(get("vehicles", 0)),
+                            jewellery: Number(get("jewellery", 0)),
+                            other: Number(get("other assets", 0))
+                        }
+                    }, nextId++));
+                }
+            }
+
+            if (mode === "replace") {
+                state.leaders = incoming;
+                state.watchlist = [];
+                state.compareIds = [];
+            } else {
+                let maxId = Math.max(0, ...state.leaders.map(x => x.id));
+                incoming.forEach(item => {
+                    if (state.leaders.some(x => x.id === item.id)) {
+                        item.id = ++maxId;
+                    }
+                    state.leaders.push(item);
+                });
+            }
+
+            logAudit("IMPORT", file.name, `${mode === "replace" ? "Replaced dataset with" : "Merged"} ${incoming.length} record(s)`);
+            refreshAll();
+            showToast(`Imported ${incoming.length} record(s)`);
+        } catch (err) {
+            alert("Import failed: " + err.message);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function resetDemoDatabase() {
+    if (!confirm("Reset database to the original 6 demo records? Custom edits will be replaced.")) return;
+    state.leaders = cloneDefaults();
+    state.watchlist = [1, 4];
+    state.compareIds = [1, 2];
+    logAudit("RESET", "Demo Dataset", "Restored default 6 demonstration records");
+    refreshAll();
+    showToast("Demo dataset restored");
+}
+
+function clearAuditLog() {
+    state.auditLog = [];
+    saveState();
+    updateBadges();
+    renderAuditLog();
+}
+
+function renderAuditLog() {
+    const wrap = document.getElementById("auditLogList");
+    if (!wrap) return;
+    if (!state.auditLog.length) {
+        wrap.innerHTML = `<div class="empty-state">No audit events recorded yet.</div>`;
+        return;
+    }
+
+    const colorMap = {
+        ADD: "badge-green",
+        EDIT: "badge-blue",
+        DELETE: "badge-red",
+        IMPORT: "badge-purple",
+        RESET: "badge-orange",
+        WATCHLIST: "badge-yellow",
+        INIT: "badge-gray"
+    };
+
+    wrap.innerHTML = state.auditLog.map(ev => `
+        <div class="audit-item">
+            <div>
+                <span class="badge ${colorMap[ev.action] || "badge-gray"}" style="margin-right:8px">${escapeHtml(ev.action)}</span>
+                <strong>${escapeHtml(ev.target)}</strong>
+                <div style="color:var(--muted);margin-top:4px">${escapeHtml(ev.detail)}</div>
+            </div>
+            <small style="color:var(--muted);white-space:nowrap">${new Date(ev.timestamp).toLocaleString("en-IN")}</small>
+        </div>
+    `).join("");
+}
+
+/* =========================================================
+   COMMAND PALETTE (Ctrl+K)
+========================================================= */
+
+let cmdSelectedIdx = 0;
+let cmdItemsList = [];
+
+function openCmdPalette() {
+    const modal = document.getElementById("cmdModal");
+    modal.classList.add("show");
+    const input = document.getElementById("cmdInput");
+    input.value = "";
+    cmdSelectedIdx = 0;
+    renderCmdResults();
+    setTimeout(() => input.focus(), 30);
+}
+
+function closeCmdPalette() {
+    document.getElementById("cmdModal").classList.remove("show");
+}
+
+document.getElementById("cmdModal").addEventListener("click", function(e) {
+    if (e.target === this) closeCmdPalette();
+});
+
+function renderCmdResults() {
+    const q = (document.getElementById("cmdInput").value || "").toLowerCase().trim();
+    const wrap = document.getElementById("cmdResults");
+
+    const navActions = [
+        { group: "Sections", label: "Overview Dashboard", meta: "View", run: () => showSectionById("dashboard") },
+        { group: "Sections", label: "Analytics Lab", meta: "Charts & Rankings", run: () => showSectionById("analytics") },
+        { group: "Sections", label: "Leaders Database", meta: "Search & Filter", run: () => showSectionById("leaders") },
+        { group: "Sections", label: "Compare Leaders", meta: "Side-by-Side", run: () => showSectionById("compare") },
+        { group: "Sections", label: "Watchlist & Notes", meta: `${state.watchlist.length} pinned`, run: () => showSectionById("watchlist") },
+        { group: "Sections", label: "Data & Audit Log", meta: "Import / Export", run: () => showSectionById("data-audit") },
+        { group: "Quick Actions", label: "Add New Leader Record", meta: "Create", run: () => openEditorModal() },
+        { group: "Quick Actions", label: "Export Full CSV", meta: "Download", run: () => exportCSV(false) },
+        { group: "Quick Actions", label: "Export Full JSON", meta: "Backup", run: () => exportJSON() },
+        { group: "Quick Actions", label: "Toggle Dark / Light Theme", meta: "Appearance", run: () => toggleTheme() }
+    ];
+
+    const leaderMatches = leaders
+        .filter(p => !q || p.name.toLowerCase().includes(q) || p.party.toLowerCase().includes(q) || p.state.toLowerCase().includes(q) || p.constituency.toLowerCase().includes(q))
+        .slice(0, 8)
+        .map(p => ({
+            group: "Leaders",
+            label: p.name,
+            meta: `${p.party} · ${p.state} · ${compactMoney(netWorth(p))}`,
+            run: () => openProfile(p.id)
+        }));
+
+    const actionMatches = navActions.filter(a => !q || a.label.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q));
+    cmdItemsList = [...leaderMatches, ...actionMatches];
+    if (cmdSelectedIdx >= cmdItemsList.length) cmdSelectedIdx = Math.max(0, cmdItemsList.length - 1);
+
+    if (!cmdItemsList.length) {
+        wrap.innerHTML = `<div class="empty-state">No matching leaders or commands.</div>`;
+        return;
+    }
+
+    let html = "";
+    let lastGroup = "";
+    cmdItemsList.forEach((item, idx) => {
+        if (item.group !== lastGroup) {
+            html += `<div class="cmd-group-title">${escapeHtml(item.group)}</div>`;
+            lastGroup = item.group;
+        }
+        html += `
+            <button class="cmd-item ${idx === cmdSelectedIdx ? "selected" : ""}" onclick="executeCmdItem(${idx})">
+                <span>${escapeHtml(item.label)}</span>
+                <small>${escapeHtml(item.meta)}</small>
+            </button>
+        `;
+    });
+    wrap.innerHTML = html;
+}
+
+function executeCmdItem(idx) {
+    const item = cmdItemsList[idx];
+    if (!item) return;
+    closeCmdPalette();
+    item.run();
+}
+
+function handleCmdKey(e) {
+    if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (cmdItemsList.length) {
+            cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdItemsList.length;
+            renderCmdResults();
+        }
+    } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (cmdItemsList.length) {
+            cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdItemsList.length) % cmdItemsList.length;
+            renderCmdResults();
+        }
+    } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeCmdItem(cmdSelectedIdx);
+    }
+}
+
+document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const modal = document.getElementById("cmdModal");
+        if (modal.classList.contains("show")) closeCmdPalette();
+        else openCmdPalette();
+    } else if (e.key === "Escape") {
+        closeCmdPalette();
+        closeModal();
+        closeEditorModal();
+    }
+});
+
+/* =========================================================
+   RESET / THEME / TOAST / INIT
+========================================================= */
+
+function resetFilters() {
+    document.getElementById("search").value = "";
+    document.getElementById("party").value = "all";
+    document.getElementById("state").value = "all";
+    document.getElementById("type").value = "all";
+    document.getElementById("legalFilter").value = "all";
+    document.getElementById("assetRange").value = "all";
+    state.watchlistOnly = false;
+    state.page = 1;
+    document.getElementById("watchlistOnlyChip").classList.remove("active");
+    renderLeaders();
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+}
+
+function loadTheme() {
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+    }
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function setupDropzone() {
+    const dz = document.getElementById("importDropzone");
+    if (!dz) return;
+    dz.addEventListener("dragover", e => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+    });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", e => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            processImportFile(e.dataTransfer.files[0]);
+        }
+    });
+}
+
+function refreshAll() {
+    saveState();
+    populateFilters();
+    renderLeaders();
+    renderAssets();
+    renderCases();
+    renderElections();
+    renderSources();
+    updateStats();
+    renderCharts();
+    renderAnalytics();
+    renderCompare();
+    renderWatchlist();
+    renderAuditLog();
+}
+
+function initialize() {
+    loadTheme();
+    loadState();
+    setupDropzone();
+    refreshAll();
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
